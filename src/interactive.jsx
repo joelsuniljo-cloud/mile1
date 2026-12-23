@@ -430,7 +430,7 @@ export function Workflows({ full = false }) {
         </div>
       ) : (
         <h2>
-          AI Workflow <em>Automation</em>
+          AI <em className="titleAccent">Workflow</em> Automation
         </h2>
       )}
       <div className="tabs">
@@ -506,7 +506,7 @@ export function Roller() {
   return (
     <section className="machine">
       <h1>
-        AI Workflow <em>Automation</em>
+        AI <em className="titleAccent">Workflow</em> Automation
       </h1>
       <div
         className="roller"
