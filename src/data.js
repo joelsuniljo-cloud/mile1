@@ -189,8 +189,8 @@ export const flows = [
 ];
 export const pages = {
   "/": [
-    "AI Video Production & Workflow Automation in Bengaluru | Mile 1",
-    "Mile 1 makes AI video ads, CGI films and product explainers, and builds workflow automation for sales, marketing and support teams in Bengaluru and beyond.",
+    "AI Video Production & Automation Company in India | Mile 1",
+    "Mile 1 is an AI production house in Bengaluru, India, offering AI video ads, UGC videos, product films, explainers, workflow automation and AI development.",
   ],
   "/work": [
     "AI Video Portfolio | UGC, Product Ads, Films & Reels | Mile 1",
@@ -201,7 +201,7 @@ export const pages = {
     "See how we develop a creative brief, storyboard, visual direction and final film.",
   ],
   "/automation": [
-    "AI Workflow Automation & AI Agents | Mile 1",
+    "AI Workflow Automation & AI Agent Development | Mile 1",
     "Explore six interactive workflow examples covering CRM updates, marketing approvals, customer support, WhatsApp, voice agents, operations and reporting.",
   ],
   "/contact": [
