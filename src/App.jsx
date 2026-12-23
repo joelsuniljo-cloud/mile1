@@ -319,7 +319,7 @@ function Work() {
                     <img
                       src={media(id)}
                       loading={i === 0 && j < 3 ? "eager" : "lazy"}
-                      alt=""
+                      alt={name + " — " + category + " video thumbnail"}
                       width={tall ? 720 : 1280}
                       height={tall ? 1280 : 720}
                     />
@@ -359,6 +359,7 @@ function Project({ item }) {
           {type} · {duration} seconds
         </small>
         <p>{desc}</p>
+        <p>Explore more <a className="link" href={"/work#" + anchors[categories.indexOf(type)]}>{type} videos</a> from Mile 1.</p>
       </div>
       <video
         src={"/cases/" + id + ".mp4"}
