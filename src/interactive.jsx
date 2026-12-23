@@ -36,10 +36,10 @@ export function Grid() {
     const c = ref.current,
       g = c.getContext("2d"),
       parent = c.parentElement;
-    if (!g || !window.Path2D || !Path2D.prototype.roundRect) return;
+    if (!g || !window.Path2D) return;
     const logo = new Path2D(shape);
-    logo.roundRect(11, 52, 18, 36, 4);
-    logo.roundRect(37, 32, 18, 56, 4);
+    logo.rect(11, 52, 18, 36);
+    logo.rect(37, 32, 18, 56);
     let x = -999,
       y = -999,
       id;
@@ -75,7 +75,7 @@ export function Grid() {
         }
     }
     function resize() {
-      let d = Math.min(devicePixelRatio, 2);
+      let d = Math.min(devicePixelRatio || 1, 3);
       c.width = c.clientWidth * d;
       c.height = c.clientHeight * d;
       g.setTransform(d, 0, 0, d, 0, 0);
@@ -85,8 +85,9 @@ export function Grid() {
       const r = c.getBoundingClientRect();
       x = e.clientX - r.left;
       y = e.clientY - r.top;
-      parent.style.setProperty("--x", clamp(x / r.width) * 2 - 1);
-      parent.style.setProperty("--y", clamp(y / r.height) * 2 - 1);
+      const bounds = parent.getBoundingClientRect();
+      parent.style.setProperty("--x", clamp((e.clientX-bounds.left) / bounds.width) * 2 - 1);
+      parent.style.setProperty("--y", clamp((e.clientY-bounds.top) / bounds.height) * 2 - 1);
       cancelAnimationFrame(id);
       id = requestAnimationFrame(draw);
     }
@@ -98,12 +99,16 @@ export function Grid() {
     }
     const ro = new ResizeObserver(resize);
     ro.observe(c);
-    parent.addEventListener("pointermove", move);
+    parent.addEventListener("pointermove", move, {passive:true});
+    parent.addEventListener("pointerdown", move, {passive:true});
+    parent.addEventListener("pointercancel", leave);
     parent.addEventListener("pointerleave", leave);
     return () => {
       ro.disconnect();
       cancelAnimationFrame(id);
       parent.removeEventListener("pointermove", move);
+      parent.removeEventListener("pointerdown", move);
+      parent.removeEventListener("pointercancel", leave);
       parent.removeEventListener("pointerleave", leave);
     };
   }, []);
@@ -130,7 +135,7 @@ export function Hero() {
         <a
           className="scroll"
           href="#selected"
-          aria-label="Scroll to selected work"
+          aria-label="Scroll to AI Video Studio"
         >
           ↓
         </a>
