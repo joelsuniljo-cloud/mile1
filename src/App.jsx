@@ -388,7 +388,7 @@ function Home() {
       <section id="selected" className="selected pad">
         <div>
           <h2>
-            AI Video <em>Studio</em>
+            AI <em className="titleAccent">Video</em> Studio
           </h2>
           <p>AI-powered films, product ads, creator-led content and explainers. From the first frame to the final cut.</p>
           <a href="/work" className="link">
@@ -419,7 +419,7 @@ function Home() {
       <section id="services" className="pad pair development reveal">
         <div>
           <h2>
-            AI <em>Development</em>
+            AI <em className="titleAccent">Development</em>
           </h2>
           {[
             "Custom applications",
