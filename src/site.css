@@ -1,15 +1,4 @@
-@font-face {
-  font-family: Inter;
-  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: Instrument;
-  src: url("@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2");
-  font-style: italic;
-  font-display: swap;
-}
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap");
 :root {
   --bg: #050507;
   --blue: #2e7dff;
@@ -1519,3 +1508,21 @@ form small {
   clip-path: inset(0 71% 0 0);
 }
 .mask.rooftop:hover::before { transform: scale(1.035); }
+
+/* Mile 1 — creative typography */
+body {font-family: "Manrope", Arial, sans-serif; font-weight:400; letter-spacing:-.015em;}
+h1,h2,h3 {font-family:"Syne", Arial, sans-serif; font-weight:600; letter-spacing:-.045em; line-height:1.05; overflow-wrap:break-word;}
+.heroCaption h1 {font-weight:700; font-size:clamp(2rem,4.2vw,6rem);}
+em {font-family:inherit; font-style:normal; font-weight:inherit; font-size:1em; line-height:inherit; letter-spacing:inherit;}
+.selected em,.contact em,.studioHero em,.development em {margin-left:0;}
+.contactIntro em,.selected em,.contact em {font-size:1em;}
+header,nav {font-weight:500;}
+button,.link {font-weight:600;}
+.brand {font-family:"Syne",Arial,sans-serif;font-weight:700;}
+.shelf h3 {font-weight:600;}
+.example strong {font-weight:600;}
+.selected h2 {font-size:clamp(2.8rem,6.6vw,8rem);}
+.contact h1,.studioHero h1,.studioHero h2 {font-size:clamp(3rem,9vw,10rem);}
+.touch h2 {font-size:clamp(3rem,10vw,12rem);}
+@media(max-width:850px){.selected h2 {font-size:clamp(2.4rem,9vw,5rem);}.heroCaption h1 {font-size:clamp(1.8rem,6.5vw,3.5rem);}.contact h1,.studioHero h1,.studioHero h2 {font-size:clamp(3rem,12vw,7rem);}}
+@media(max-width:570px){.heroCaption {width:90%;}.heroCaption h1 {font-size:clamp(1.8rem,8vw,3rem);}.selected h2 {font-size:11vw;}.selected em,.contact em {margin-left:0;}.workPage h1,.watch h1 {font-size:12vw;}}
