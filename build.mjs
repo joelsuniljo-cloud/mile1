@@ -2,7 +2,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 import { createServer } from "vite";
 import fs from "node:fs";
-import { pages, projects } from "./src/data.js";
+import { pages, projects, contentDesk } from "./src/data.js";
 const base = "https://mile1.co.in";
 const site = await createServer({
   server: { middlewareMode: true, hmr: false },
@@ -54,7 +54,10 @@ for (const [path, [name, description]] of Object.entries({
       },
     ],
   };
-  const project = projects.find(p => path === "/work/" + p[0]);
+  const isContentDesk = path === "/work/" + contentDesk.id;
+  const project = isContentDesk
+    ? [contentDesk.id, contentDesk.name, contentDesk.category, contentDesk.description, contentDesk.duration]
+    : projects.find(p => path === "/work/" + p[0]);
   const thumbnail = project ? "/media/" + project[0] + ".webp" : "/media/share.jpg";
   const socialImage = fs.existsSync("dist" + thumbnail) ? thumbnail : "/media/icon.webp";
   if (path === "/" || path === "/automation") {
@@ -67,6 +70,7 @@ for (const [path, [name, description]] of Object.entries({
     const videoPath = "/cases/" + id + ".mp4";
     if (fs.existsSync("dist" + thumbnail) && fs.existsSync("dist" + videoPath)) {
       const video = {"@type":"VideoObject","@id":url+"#video",name:projectName+" | "+category,description:copy,thumbnailUrl:base+thumbnail,contentUrl:base+videoPath,duration:"PT"+duration+"S",publisher:{"@id":base+"/#studio"},mainEntityOfPage:url};
+      if (isContentDesk) video.uploadDate = "2026-12-23";
       data["@graph"].push(video);
       data["@graph"][1].mainEntity = {"@id":video["@id"]};
       videos.push("<url><loc>"+xml(url)+"</loc><video:video><video:thumbnail_loc>"+xml(video.thumbnailUrl)+"</video:thumbnail_loc><video:title>"+xml(video.name)+"</video:title><video:description>"+xml(copy)+"</video:description><video:content_loc>"+xml(video.contentUrl)+"</video:content_loc><video:duration>"+duration+"</video:duration></video:video></url>");

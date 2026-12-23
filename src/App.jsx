@@ -9,7 +9,7 @@ import {
   media,
   clamp,
 } from "./interactive";
-import { projects, flows, categories } from "./data";
+import { projects, flows, categories, contentDesk } from "./data";
 import { Send, Menu, X, Play } from "lucide-react";
 const email = "hello@mile1.co.in";
 function Header({ path }) {
@@ -278,6 +278,77 @@ const anchors = [
   "films",
   "cinematic-reel",
 ];
+function ContentDeskVideo() {
+  return (
+    <figure className="deskVideo">
+      <video
+        controls
+        playsInline
+        preload="none"
+        poster="/media/content-desk.webp"
+        aria-label="Mile 1 Content Desk product walkthrough"
+        width={1920}
+        height={1080}
+      >
+        <source src="/cases/content-desk.mp4" type="video/mp4" />
+        Your browser does not support video playback. <a href="/cases/content-desk.mp4">Watch the walkthrough</a>.
+      </video>
+      <figcaption><span>Product walkthrough</span><span>01:02</span></figcaption>
+    </figure>
+  );
+}
+function ContentDeskFeature({ work = false }) {
+  const Title = work ? "h3" : "h2";
+  return (
+    <section className={work ? "group deskFeature" : "pad deskFeature"} id="content-desk" aria-labelledby="desk-heading">
+      {work && <div className="row deskCategory"><h2>AI Workflow Automation</h2><small>1 case study</small></div>}
+      <div className="deskLayout">
+        <div className="deskIntro">
+          <small className="deskKicker">AI workflow automation · In-house product</small>
+          <Title id="desk-heading" className="deskTitle">Mile 1<br />Content <em className="deskAccent">Desk.</em></Title>
+          <p className="deskLead">From a website to an approved month.</p>
+          <p>One workspace to understand a brand, plan its content, create carousels and reels, and get client approvals. Built by Mile 1 for agencies and content teams.</p>
+          <a href="/work/content-desk" className="link">Explore the case study ↗</a>
+        </div>
+        <ContentDeskVideo />
+      </div>
+      <ol className="deskStages" aria-label="Content Desk workflow">
+        {contentDesk.steps.map(([label], i) => <li key={label}><span>{String(i + 1).padStart(2, "0")}</span>{label}</li>)}
+      </ol>
+    </section>
+  );
+}
+function ContentDeskCase() {
+  return (
+    <article className="pad deskCase">
+      <a href="/work#content-desk" className="link">Back to AI Automation</a>
+      <div className="deskCaseIntro">
+        <div>
+          <small className="deskKicker">AI workflow automation · In-house product</small>
+          <h1>Mile 1<br />Content <em className="deskAccent">Desk.</em></h1>
+        </div>
+        <div><h2>From a website to an approved month.</h2><p>{contentDesk.description}</p></div>
+      </div>
+      <ContentDeskVideo />
+      <section className="deskProblem">
+        <h2>The challenge.</h2>
+        <p>Content teams have to move between research, brand guidelines, spreadsheets, creative tools and approval messages. We built Content Desk to connect those steps in a single client workspace, with human approval at the end.</p>
+      </section>
+      <section className="deskProcess">
+        <h2>How it <em className="deskAccent">works.</em></h2>
+        <ol>
+          {contentDesk.steps.map(([label, copy], i) => <li key={label}><span>{String(i + 1).padStart(2, "0")}</span><h3>{label}</h3><p>{copy}</p></li>)}
+        </ol>
+      </section>
+      <section className="deskOutcome">
+        <h2>One connected workflow.</h2>
+        <p>The result is a brand-aligned content plan, drafts and creative assets, plus a private review link that brings the client’s decisions back into the same workspace.</p>
+        <a className="link" href="/automation">Explore AI workflow automation ↗</a>
+        <a className="link" href="/contact">Discuss a similar build ↗</a>
+      </section>
+    </article>
+  );
+}
 function Work() {
   const [grid, layout] = useState(true);
   return (
@@ -296,6 +367,7 @@ function Work() {
             {n}
           </a>
         ))}
+        <a href="#content-desk">AI Automation</a>
       </div>
       {categories.map((type, i) => {
         const videos = projects.filter((p) => p[2] === type);
@@ -340,6 +412,7 @@ function Work() {
           </section>
         );
       })}
+      <ContentDeskFeature work />
     </section>
   );
 }
@@ -505,6 +578,8 @@ export default function App({ path }) {
       <main id="main">
         {item ? (
           <Project item={item} />
+        ) : path === "/work/content-desk" ? (
+          <ContentDeskCase />
         ) : path === "/" ? (
           <Home />
         ) : path === "/studio" ? (
@@ -513,6 +588,7 @@ export default function App({ path }) {
           <>
             <Roller />
             <Workflows full />
+            <ContentDeskFeature />
             <section className="pad guide">
               <h2>
                 What we <em>automate</em>

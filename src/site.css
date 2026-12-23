@@ -1537,3 +1537,53 @@ h1,h2,h3 {overflow-wrap:normal;word-break:normal;}
 .industries h2 {font-size:clamp(1.5rem,16cqi,7rem);white-space:nowrap;}
 .selected h2 {font-size:clamp(2rem,14cqi,8rem);}
 @media(max-width:850px){.development h2 {font-size:clamp(1.5rem,12cqi,5rem);}.industries h2 {font-size:clamp(2rem,13cqi,5rem);}.selected h2 {font-size:clamp(2rem,12cqi,6rem);}}
+
+/* Content Desk — working automation case study */
+.deskFeature {scroll-margin-top:2rem;}
+.deskCategory {margin-bottom:clamp(30px,4vw,65px);}
+.deskLayout {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:clamp(24px,4vw,80px);}
+.deskIntro,.deskVideo,.deskCaseIntro>div {min-width:0;}
+.deskKicker {display:block;font-size:.76em;font-weight:600;letter-spacing:.04em;color:#9cb3ff;margin-bottom:1.25em;}
+.deskIntro .deskTitle,.group .deskIntro .deskTitle {font-size:clamp(2rem,4.7vw,6.5rem);letter-spacing:-.065em;line-height:1.04;overflow-wrap:normal;text-wrap:initial;}
+.deskAccent {color:#3355ff;font-style:italic;font-synthesis:style;}
+.deskIntro p {font-size:.96em;}
+.deskIntro .deskLead {font-family:"Syne",Arial,sans-serif;font-size:clamp(1.2rem,1.7vw,2rem);font-weight:600;color:inherit;line-height:1.24;letter-spacing:-.035em;margin:1.2em 0 .5em;text-wrap:initial;}
+.workPage .collection {flex-wrap:wrap;justify-content:flex-start;gap:.8em 2vw;}
+.deskVideo {margin:0;}
+.deskVideo video {width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#101014;border:1px solid var(--line);display:block;}
+.deskVideo figcaption {display:flex;justify-content:space-between;gap:1em;margin-top:.85em;font-size:.75em;letter-spacing:.03em;}
+.deskStages {list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:clamp(28px,4vw,72px) 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.deskStages li {display:flex;align-items:center;gap:clamp(7px,1.4vw,20px);font-size:clamp(.8rem,1.25vw,1.25rem);font-weight:600;padding:1.2em .6em;}
+.deskStages li+li {border-left:1px solid var(--line);padding-left:1.2em;}
+.deskStages span,.deskProcess li>span {font-size:.72em;color:#9cb3ff;font-variant-numeric:tabular-nums;}
+.deskCase {padding-top:3vw;}
+.deskCaseIntro {display:grid;grid-template-columns:1.15fr 1fr;gap:4vw;align-items:end;margin:clamp(32px,5vw,85px) 0 3vw;}
+.deskCaseIntro h1 {font-size:clamp(3rem,7.4vw,10rem);line-height:1.04;text-wrap:initial;letter-spacing:-.06em;}
+.deskCaseIntro h2,.deskProblem h2,.deskProcess h2,.deskOutcome h2 {font-size:clamp(2rem,4vw,5.5rem);letter-spacing:-.05em;line-height:1.08;}
+.deskCaseIntro h2 {font-size:clamp(1.45rem,2.7vw,3.4rem);text-wrap:initial;}
+.deskCaseIntro p {margin-bottom:0;}
+.deskProblem,.deskProcess,.deskOutcome {border-top:1px solid var(--line);padding-top:clamp(30px,5vw,84px);margin-top:clamp(40px,6vw,100px);}
+.deskProblem {display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:start;}
+.deskProblem p {margin:0;}
+.deskProcess ol {padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:2.5vw;}
+.deskProcess li {padding:1.4em 1.2em;border-top:1px solid var(--line);min-width:0;}
+.deskProcess li+li {border-left:1px solid var(--line);}
+.deskProcess h3 {font-size:clamp(1.3rem,2.1vw,3rem);margin:.6em 0;text-wrap:initial;}
+.deskProcess p {font-size:.88em;margin-bottom:0;}
+.deskOutcome a {margin-right:1.5em;margin-top:.8em;}
+@media(max-width:850px){
+  .deskLayout,.deskCaseIntro,.deskProblem {grid-template-columns:1fr;gap:24px;}
+  .deskIntro .deskTitle,.group .deskIntro .deskTitle {font-size:clamp(2.5rem,9.8vw,5rem);}
+  .deskCaseIntro h1 {font-size:clamp(2.8rem,12vw,6rem);}
+  .deskProcess ol {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .deskProcess li:nth-child(odd){border-left:0;}
+}
+@media(max-width:480px){
+  .deskIntro .deskTitle,.group .deskIntro .deskTitle {font-size:clamp(2rem,10vw,3rem);}
+  .deskCaseIntro h1 {font-size:clamp(2.1rem,10vw,3.4rem);}
+  .deskStages {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .deskStages li:nth-child(3){border-left:0;}
+  .deskStages li:nth-child(n+3){border-top:1px solid var(--line);}
+  .deskProcess ol {grid-template-columns:1fr;}
+  .deskProcess li {border-left:0!important;padding-inline:0;}
+}

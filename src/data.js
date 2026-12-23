@@ -5,6 +5,19 @@ export const categories = [
   "AI Films",
   "AI Cinematic Reel",
 ];
+export const contentDesk = {
+  id: "content-desk",
+  name: "Mile 1 Content Desk",
+  category: "AI Workflow Automation",
+  description: "An AI-powered content operations platform that turns a client's website into a brand brief, guidelines, a monthly calendar, branded carousels and reels, and a private client approval workflow.",
+  duration: 62,
+  steps: [
+    ["Understand", "Paste a client’s website. AI extracts what the brand does, who it serves and how it sounds, then creates its colours, fonts and photography guidelines."],
+    ["Plan", "Generate a month of posts, carousels and reels organised around the brand’s content themes. Open an idea and draft it in the client’s voice."],
+    ["Produce", "Studio creates on-brand carousels using the client’s real logo. Reels writes the shots and generates video with sound."],
+    ["Approve", "Send one private review link. The client can review and approve from their phone without creating an account."],
+  ],
+};
 export const projects = [
   [
     "avatar-1",
@@ -193,8 +206,8 @@ export const pages = {
     "Mile 1 is an AI production house in Bengaluru, India, offering AI video ads, UGC videos, product films, explainers, workflow automation and AI development.",
   ],
   "/work": [
-    "AI Video Portfolio | UGC, Product Ads, Films & Reels | Mile 1",
-    "Watch 15 Mile 1 videos including AI avatar and UGC campaigns, product ads, a SaaS explainer, a short film and cinematic reels.",
+    "AI Video & Automation Portfolio | Mile 1",
+    "Explore Mile 1’s AI avatar and UGC campaigns, product ads, explainers, films, cinematic reels and Content Desk, our AI content workflow automation case study.",
   ],
   "/studio": [
     "The Studio | AI Production House in Bengaluru | Mile 1",
@@ -202,7 +215,11 @@ export const pages = {
   ],
   "/automation": [
     "AI Workflow Automation & AI Agent Development | Mile 1",
-    "Explore six interactive workflow examples covering CRM updates, marketing approvals, customer support, WhatsApp, voice agents, operations and reporting.",
+    "Explore AI workflow automation for CRM, marketing, support, WhatsApp, voice, operations and reporting. Watch Mile 1 Content Desk, a working content automation case study.",
+  ],
+  "/work/content-desk": [
+    "Mile 1 Content Desk | AI Content Automation Case Study",
+    contentDesk.description,
   ],
   "/contact": [
     "Contact Mile 1 | Start a Video or Automation Project",
