@@ -395,10 +395,9 @@ function Home() {
             Explore our work
           </a>
         </div>
-        <a href="/work" className="mask">
+        <a href="/work" className="mask rooftop">
           <img
-            src={media("ai-film")}
-            alt="Khalli Walli — a scene from our AI film"
+            src="/media/studio-rooftop.webp" alt="Two people overlooking the city from a rooftop at night"
           />
         </a>
         <a
