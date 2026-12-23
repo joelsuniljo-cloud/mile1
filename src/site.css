@@ -1475,3 +1475,26 @@ form small {
     line-height: 1.15;
   }
 }
+
+/* Crisp hero geometry and desktop-only blur reveal */
+.mark { transform: translate(-50%,-50%) translate(calc(var(--scroll)*24vw),calc(var(--scroll)*20vh)) scale(calc(1 + var(--scroll)*2)); }
+.mark span { filter:none; animation: crisp-assemble .85s var(--ease) both; animation-delay:calc(var(--i)*.09s); }
+.mark svg { transform: perspective(950px) rotateY(calc(var(--x)*18deg)) rotateX(calc(var(--y)*-16deg)); transform-origin:50% 50%; transition:transform .16s ease-out; }
+@keyframes crisp-assemble { from {opacity:0;transform:translate(calc((var(--i) - 1)*45px),35px)} to {opacity:1;transform:none} }
+.stage {touch-action:pan-y;}
+.selected h2 {font-size:clamp(3rem,8.8vw,10rem)}
+.selected p {max-width:32ch;margin:1.2rem 0;}
+.mask img {transform:none;object-position:65% center;}
+.mask:hover img {transform:scale(1.035)}
+.development img {clip-path:none; width:100%;height:auto;}
+@media (pointer:coarse) { .mark span {animation:none;opacity:1;} .mark svg {transition:transform .12s ease-out;} }
+@media (max-width:850px) {.selected h2 {font-size:13vw;} .mark {width:clamp(190px,48vw,300px);} }
+@media (prefers-reduced-motion:reduce) {.mark span {animation:none;} .mark svg {transform:none;}}
+@media (min-width:851px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .mark span { animation: desktop-blur-assemble 1.45s var(--ease) both; animation-delay:calc(var(--i)*.14s); }
+}
+@keyframes desktop-blur-assemble {
+ from {opacity:0; transform:translate(calc((var(--i) - 1)*75px),90px) scale(.7); filter:blur(18px);}
+ 65% {opacity:1; filter:blur(5px);}
+ to {opacity:1;transform:none;filter:none;}
+}
