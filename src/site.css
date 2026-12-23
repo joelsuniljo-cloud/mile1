@@ -1526,3 +1526,14 @@ button,.link {font-weight:600;}
 .touch h2 {font-size:clamp(3rem,10vw,12rem);}
 @media(max-width:850px){.selected h2 {font-size:clamp(2.4rem,9vw,5rem);}.heroCaption h1 {font-size:clamp(1.8rem,6.5vw,3.5rem);}.contact h1,.studioHero h1,.studioHero h2 {font-size:clamp(3rem,12vw,7rem);}}
 @media(max-width:570px){.heroCaption {width:90%;}.heroCaption h1 {font-size:clamp(1.8rem,8vw,3rem);}.selected h2 {font-size:11vw;}.selected em,.contact em {margin-left:0;}.workPage h1,.watch h1 {font-size:12vw;}}
+
+/* Keep wide Syne headings intact and accent selected words only. */
+h1,h2,h3 {overflow-wrap:normal;word-break:normal;}
+.titleAccent {color:#3355ff;font-style:italic;font-synthesis:style;display:inline;white-space:nowrap;}
+.selected h2 .titleAccent,.development h2 .titleAccent {display:inline;}
+.development > div,.industries > div:first-child,.selected > div {min-width:0;container-type:inline-size;}
+.development h2 {font-size:clamp(1.5rem,13cqi,6rem);}
+.development h2 .titleAccent {display:block;}
+.industries h2 {font-size:clamp(1.5rem,16cqi,7rem);white-space:nowrap;}
+.selected h2 {font-size:clamp(2rem,14cqi,8rem);}
+@media(max-width:850px){.development h2 {font-size:clamp(1.5rem,12cqi,5rem);}.industries h2 {font-size:clamp(2rem,13cqi,5rem);}.selected h2 {font-size:clamp(2rem,12cqi,6rem);}}
