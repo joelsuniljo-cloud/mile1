@@ -1,0 +1,543 @@
+import React, { useEffect, useState, useRef } from "react";
+import {
+  Grid,
+  Hero,
+  Process,
+  Industries,
+  Workflows,
+  Roller,
+  media,
+  clamp,
+} from "./interactive";
+import { projects, flows, categories } from "./data";
+import { Send, Menu, X, Play } from "lucide-react";
+const email = "hello@mile1.co.in";
+function Header({ path }) {
+  const [open, toggle] = useState(false);
+  return (
+    <header
+      className={open ? "open" : ""}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") toggle(false);
+      }}
+    >
+      <a href="/" className="brand" aria-label="Mile 1 home">
+        {path === "/contact" ? (
+          <img src={media("stack")} alt="Mile 1 Start Right" />
+        ) : (
+          <>
+            {path != "/automation" && <img src={media("icon")} alt="" />}Mile 1
+          </>
+        )}
+      </a>
+      <nav id="links">
+        {["Work", "Studio", "Automation"].map((l) => (
+          <a
+            key={l}
+            href={"/" + l.toLowerCase()}
+            aria-current={
+              path.split("/")[1] === l.toLowerCase() ? "page" : undefined
+            }
+          >
+            {l}
+          </a>
+        ))}
+      </nav>
+      <a
+        href="/contact"
+        className="link"
+        aria-current={path === "/contact" ? "page" : undefined}
+      >
+        Get in touch
+      </a>
+      <button
+        className="menu"
+        aria-controls="links"
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        onClick={() => toggle(!open)}
+      >
+        {open ? <X /> : <Menu />}
+      </button>
+    </header>
+  );
+}
+function Footer({ path }) {
+  return (
+    <footer>
+      <span>Bengaluru, India</span>
+      {path != "/contact" && <a href="/contact">Start a project</a>}
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  );
+}
+function Touch() {
+  return (
+    <section className="touch">
+      <Grid />
+      <h2>
+        <a href="/contact">
+          Get in <em>touch</em>
+          <b>.</b>
+        </a>
+      </h2>
+      <a className="link" href={"mailto:" + email}>
+        {email}
+      </a>
+    </section>
+  );
+}
+function Contact({ brief = false }) {
+  const [draft, set] = useState("");
+  function submit(e) {
+    e.preventDefault();
+    const {
+      name,
+      email: sender,
+      message,
+    } = Object.fromEntries(new FormData(e.currentTarget));
+    if (!message.trim() || (!brief && !name.trim())) return;
+    let link =
+      "mailto:" +
+      email +
+      "?subject=" +
+      encodeURIComponent(
+        brief ? "Workflow enquiry" : "Project enquiry from " + name,
+      ) +
+      "&body=" +
+      encodeURIComponent(
+        message.trim() + "\n\n" + (name || "") + "\n" + sender,
+      );
+    set(link);
+    window.location.href = link;
+  }
+  return (
+    <section className={brief ? "brief pad" : "contact pad"} id="enquire">
+      {brief ? (
+        <h2>
+          What would you <em>automate?</em>
+        </h2>
+      ) : (
+        <div className="contactIntro">
+          <Grid />
+          <h1>
+            Get in{" "}
+            <em>
+              touch<b>.</b>
+            </em>
+          </h1>
+          <a className="link" href={"mailto:" + email}>
+            {email}
+          </a>
+        </div>
+      )}
+      <form onSubmit={submit} onChange={() => set("")}>
+        {!brief && (
+          <label>
+            Your name
+            <input
+              name="name"
+              required
+              pattern=".*\S.*"
+              autoComplete="name"
+              maxLength="90"
+            />
+          </label>
+        )}
+        <label>
+          {brief ? "Work email" : "Email address"}
+          <input
+            name="email"
+            autoComplete="email"
+            type="email"
+            required
+            maxLength="160"
+          />
+        </label>
+        <label>
+          {brief ? "Describe a repetitive task" : "What do you need help with?"}
+          <textarea
+            name="message"
+            rows={brief ? 2 : 4}
+            placeholder={
+              brief
+                ? "Which tools do you use today?"
+                : "A few lines about your project are enough."
+            }
+            required
+            maxLength="1200"
+            onInput={(e) =>
+              e.target.setCustomValidity(
+                e.target.value.trim() ? "" : "Please add a short description.",
+              )
+            }
+          />
+        </label>
+        <button className="link">
+          {brief ? "Discuss your workflow" : "Open email draft"}{" "}
+          <Send size={21} color="#2E7DFF" />
+        </button>
+        <small role="status">
+          {draft
+            ? "Send the draft in your email app. If it didn’t open, email " +
+              email +
+              "."
+            : "Your email app will open so you can review and send."}
+        </small>
+      </form>
+    </section>
+  );
+}
+function StudioHero({ home = false }) {
+  const Tag = home ? "h2" : "h1";
+  return (
+    <section className="studioHero">
+      <img src={media("studio")} alt="" loading={home ? "lazy" : "eager"} />
+      <div>
+        <Tag>
+          The <em>Studio</em>
+        </Tag>
+        <p>Mile 1 is an independent AI production house in Bengaluru.</p>
+        <a href={home ? "/studio" : "#craft"} className="link">
+          {home ? "Meet the studio" : "Inside our process"}
+        </a>
+      </div>
+    </section>
+  );
+}
+function Studio() {
+  return (
+    <>
+      <StudioHero />
+      <section className="pad pair reveal" id="craft">
+        <h2>
+          Every film starts with a <em>question.</em>
+        </h2>
+        <div>
+          <h3>What should someone understand, feel or do after watching?</h3>
+          <p>
+            For a product launch, it might be the feel of a fragrance. For a
+            steel supplier, it might be the difference between two grades. We
+            start there, then write the script and test the frames.
+          </p>
+          <a href="/work" className="link">
+            Browse our work
+          </a>
+        </div>
+      </section>
+      <section className="pad craft reveal">
+        <h2>
+          Inside the <em>process</em>
+        </h2>
+        <div>
+          {["Storyboard", "Look development", "Final cut"].map((l, i) => (
+            <figure key={l}>
+              <img
+                loading="lazy"
+                src={media(["board", "look", "cut"][i])}
+                alt={"Coastal scene concept — " + l}
+              />
+              <figcaption>{l}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p>
+          Concept study · One coastal scene, from the first pencil sketch to the
+          final grade.
+        </p>
+      </section>
+      <section className="pad pair">
+        <h2>
+          What we <em>make</em>
+        </h2>
+        <div>
+          <h3>AI video production</h3>
+          <p>
+            Product ads, creator-style reels, CGI concepts, animated explainers
+            and SaaS walkthroughs. We plan each cut for its platform, from
+            vertical ads to widescreen demos.
+          </p>
+          <h3>AI development</h3>
+          <p>
+            Custom applications, knowledge assistants and integrations that
+            connect your existing business tools.
+          </p>
+          <a href="/automation" className="link">
+            See automation examples
+          </a>
+        </div>
+      </section>
+      <Touch />
+    </>
+  );
+}
+const anchors = [
+  "avatar-ugc",
+  "product-ads",
+  "explainer",
+  "films",
+  "cinematic-reel",
+];
+function Work() {
+  const [grid, layout] = useState(true);
+  return (
+    <section className="pad workPage">
+      <div className="row">
+        <h1>
+          Our <em>Work</em>
+        </h1>
+        <button className="link" onClick={() => layout(!grid)}>
+          {grid ? "Index view" : "Grid view"}
+        </button>
+      </div>
+      <div className="tabs collection" id="collection">
+        {categories.map((n, i) => (
+          <a key={n} href={"#" + anchors[i]}>
+            {n}
+          </a>
+        ))}
+      </div>
+      {categories.map((type, i) => {
+        const videos = projects.filter((p) => p[2] === type);
+        return (
+          <section className="group" id={anchors[i]} key={type}>
+            <div className="row">
+              <h2>{type}</h2>
+              <small>
+                {videos.length} {videos.length === 1 ? "video" : "videos"}
+              </small>
+            </div>
+            <div className={grid ? "shelf" : "shelf list"}>
+              {videos.map(([id, name, category, desc, duration, tall], j) => (
+                <a
+                  key={id}
+                  className={tall ? "portrait" : "wide"}
+                  href={"/work/" + id}
+                  aria-label={"Play " + name + " · " + category + " " + (j + 1)}
+                >
+                  <div className="cover">
+                    <img
+                      src={media(id)}
+                      loading={i === 0 && j < 3 ? "eager" : "lazy"}
+                      alt=""
+                      width={tall ? 720 : 1280}
+                      height={tall ? 1280 : 720}
+                    />
+                    <span>
+                      <Play size={18} fill="currentColor" />
+                    </span>
+                  </div>
+                  <div className="row">
+                    <h3>{name}</h3>
+                    <small>00:{String(duration).padStart(2, "0")}</small>
+                  </div>
+                </a>
+              ))}
+            </div>
+            <a className="link" href="#collection">
+              All categories ↑
+            </a>
+          </section>
+        );
+      })}
+    </section>
+  );
+}
+function Project({ item }) {
+  const [id, name, type, desc, duration, tall] = item;
+  const next = projects[(projects.indexOf(item) + 1) % projects.length];
+  return (
+    <article className={"pad watch " + (tall ? "vertical" : "")}>
+      <div>
+        <a className="link" href={"/work#" + anchors[categories.indexOf(type)]}>
+          Back to {type}
+        </a>
+        <h1>
+          <em>{name}</em>
+        </h1>
+        <small>
+          {type} · {duration} seconds
+        </small>
+        <p>{desc}</p>
+      </div>
+      <video
+        src={"/cases/" + id + ".mp4"}
+        controls
+        playsInline
+        preload="none"
+        poster={media(id)}
+        aria-label={name}
+        width={tall ? 720 : 1280}
+        height={tall ? 1280 : 720}
+      />
+      <div className="row">
+        <a className="link" href="/contact">
+          Start a project
+        </a>
+        <a className="link" href={"/work/" + next[0]}>
+          Next · {next[1]}
+        </a>
+      </div>
+    </article>
+  );
+}
+function Home() {
+  return (
+    <>
+      <Hero />
+      <section id="selected" className="selected pad">
+        <div>
+          <h2>
+            Selected <em>Work</em>
+          </h2>
+          <p>Khalli Walli　 /　 AI film</p>
+          <a href="/work" className="link">
+            View portfolio
+          </a>
+        </div>
+        <a href="/work/ai-film" className="mask">
+          <img
+            src={media("ai-film")}
+            alt="Khalli Walli — a scene from our AI film"
+          />
+        </a>
+        <a
+          className="film"
+          href="/work/ai-film"
+          aria-label="View Khalli Walli"
+          onPointerMove={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty(
+              "--cursor",
+              100 * clamp((e.clientX - r.left) / r.width) + "%",
+            );
+          }}
+        >
+          <img src={media("strip")} alt="" />
+        </a>
+      </section>
+      <Workflows />
+      <section id="services" className="pad pair development reveal">
+        <div>
+          <h2>
+            AI <em>Development</em>
+          </h2>
+          {[
+            "Custom applications",
+            "Knowledge assistants",
+            "API integrations",
+          ].map((l, i) => (
+            <details key={l}>
+              <summary>{l}</summary>
+              <p>
+                {
+                  [
+                    "Review scripts, annotate cuts and track approvals in one shared workspace.",
+                    "Search your internal documents and see the sources behind each answer.",
+                    "Keep your CRM, forms, calendar and reporting tools in sync.",
+                  ][i]
+                }
+              </p>
+            </details>
+          ))}
+          <a className="link" href="/contact">
+            Discuss a build
+          </a>
+        </div>
+        <figure>
+          <img
+            loading="lazy"
+            src={media("workspace")}
+            alt="Concept for a production review app"
+          />
+          <figcaption>Production workspace · Concept</figcaption>
+        </figure>
+      </section>
+      <Industries />
+      <Process />
+      <StudioHero home />
+      <Touch />
+    </>
+  );
+}
+export default function App({ path }) {
+  useEffect(() => {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            observer.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.05 },
+    );
+    document.querySelectorAll(".reveal").forEach((e) => observer.observe(e));
+    let frame,
+      root = document.documentElement;
+    const update = () => {
+      const y = scrollY;
+      root.style.setProperty("--scroll", clamp(y / (innerHeight * 0.65)));
+      root.style.setProperty("--pan", clamp(y / innerHeight));
+      frame = null;
+    };
+    function scroll() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    if (!reduced) {
+      update();
+      window.addEventListener("scroll", scroll);
+    }
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scroll);
+    };
+  }, []);
+  const item = projects.find((p) => path === "/work/" + p[0]);
+  return (
+    <div id="top">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Header path={path} />
+      <main id="main">
+        {item ? (
+          <Project item={item} />
+        ) : path === "/" ? (
+          <Home />
+        ) : path === "/studio" ? (
+          <Studio />
+        ) : path === "/automation" ? (
+          <>
+            <Roller />
+            <Workflows full />
+            <section className="pad guide">
+              <h2>
+                What we <em>automate</em>
+              </h2>
+              {flows.map(([label, title, copy]) => (
+                <details key={label}>
+                  <summary>{label}</summary>
+                  <p>{copy}</p>
+                </details>
+              ))}
+            </section>
+            <Contact brief />
+          </>
+        ) : path === "/work" ? (
+          <Work />
+        ) : path === "/contact" ? (
+          <Contact />
+        ) : (
+          <section className="pad">
+            <h1>Page unavailable</h1>
+            <a href="/">Home</a>
+          </section>
+        )}
+      </main>
+      <Footer path={path} />
+    </div>
+  );
+}
