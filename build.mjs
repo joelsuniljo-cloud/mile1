@@ -2,7 +2,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 import { createServer } from "vite";
 import fs from "node:fs";
-import { pages } from "./src/data.js";
+import { pages, projects } from "./src/data.js";
 const base = "https://mile1.co.in";
 const site = await createServer({
   server: { middlewareMode: true, hmr: false },
@@ -12,7 +12,9 @@ const site = await createServer({
 const { default: App } = await site.ssrLoadModule("/src/App.jsx");
 const html = fs.readFileSync("dist/index.html", "utf8");
 const esc = (v) => v.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
-const urls = [];
+const urls = [], videos = [];
+const xml = v => String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const services = [["AI Video Production","AI ads, product films, avatar videos and explainers","/"],["AI Workflow Automation","AI agents and workflow integrations","/automation"],["AI Development","Custom applications, knowledge assistants and API integrations","/#services"]];
 for (const [path, [name, description]] of Object.entries({
   ...pages,
   "/404": ["Page unavailable | Mile 1", "Explore Mile 1."],
@@ -52,8 +54,26 @@ for (const [path, [name, description]] of Object.entries({
       },
     ],
   };
+  const project = projects.find(p => path === "/work/" + p[0]);
+  const thumbnail = project ? "/media/" + project[0] + ".webp" : "/media/share.jpg";
+  const socialImage = fs.existsSync("dist" + thumbnail) ? thumbnail : "/media/icon.webp";
+  if (path === "/" || path === "/automation") {
+    for (const [serviceName, serviceDescription, servicePath] of services.filter(s => path === "/" || s[2] === path)) {
+      data["@graph"].push({"@type":"Service",name:serviceName,description:serviceDescription,url:base+servicePath,provider:{"@id":base+"/#studio"}});
+    }
+  }
+  if (project) {
+    const [id, projectName, category, copy, duration] = project;
+    const videoPath = "/cases/" + id + ".mp4";
+    if (fs.existsSync("dist" + thumbnail) && fs.existsSync("dist" + videoPath)) {
+      const video = {"@type":"VideoObject","@id":url+"#video",name:projectName+" | "+category,description:copy,thumbnailUrl:base+thumbnail,contentUrl:base+videoPath,duration:"PT"+duration+"S",publisher:{"@id":base+"/#studio"},mainEntityOfPage:url};
+      data["@graph"].push(video);
+      data["@graph"][1].mainEntity = {"@id":video["@id"]};
+      videos.push("<url><loc>"+xml(url)+"</loc><video:video><video:thumbnail_loc>"+xml(video.thumbnailUrl)+"</video:thumbnail_loc><video:title>"+xml(video.name)+"</video:title><video:description>"+xml(copy)+"</video:description><video:content_loc>"+xml(video.contentUrl)+"</video:content_loc><video:duration>"+duration+"</video:duration></video:video></url>");
+    }
+  }
   const tags = `<title>${title}</title><meta name="description" content="${desc}">
- <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}/media/share.jpg"><meta name="twitter:card" content="summary_large_image">
+ <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}${socialImage}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${base}${socialImage}">
  ${path === "/404" ? '<meta name="robots" content="noindex">' : '<link rel="canonical" href="' + url + '">'}
  <script type="application/ld+json">${JSON.stringify(data)}</script>`;
   const out =
@@ -77,4 +97,5 @@ fs.writeFileSync(
     urls.join("\n") +
     "</urlset>",
 );
+fs.writeFileSync("dist/video-sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">'+videos.join("\n")+"</urlset>");
 await site.close();
