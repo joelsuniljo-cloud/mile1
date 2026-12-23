@@ -388,14 +388,14 @@ function Home() {
       <section id="selected" className="selected pad">
         <div>
           <h2>
-            Selected <em>Work</em>
+            AI Video <em>Studio</em>
           </h2>
-          <p>Khalli Walli　 /　 AI film</p>
+          <p>AI-powered films, product ads, creator-led content and explainers. From the first frame to the final cut.</p>
           <a href="/work" className="link">
-            View portfolio
+            Explore our work
           </a>
         </div>
-        <a href="/work/ai-film" className="mask">
+        <a href="/work" className="mask">
           <img
             src={media("ai-film")}
             alt="Khalli Walli — a scene from our AI film"
@@ -403,8 +403,8 @@ function Home() {
         </a>
         <a
           className="film"
-          href="/work/ai-film"
-          aria-label="View Khalli Walli"
+          href="/work"
+          aria-label="Explore AI video portfolio"
           onPointerMove={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
             e.currentTarget.style.setProperty(
@@ -447,10 +447,10 @@ function Home() {
         <figure>
           <img
             loading="lazy"
-            src={media("workspace")}
-            alt="Concept for a production review app"
+            src="/media/development.svg"
+            alt="Illustrative custom AI application with document search, integrations and review interface"
           />
-          <figcaption>Production workspace · Concept</figcaption>
+          <figcaption>Custom AI application · Interface concept</figcaption>
         </figure>
       </section>
       <Industries />
