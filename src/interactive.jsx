@@ -30,7 +30,7 @@ export function Mark({ i }) {
     </svg>
   );
 }
-export function Grid() {
+export function Grid({ hero = false }) {
   const ref = useRef();
   useEffect(() => {
     const c = ref.current,
@@ -43,11 +43,52 @@ export function Grid() {
     let x = -999,
       y = -999,
       id;
-    function draw() {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let previous = window.scrollY, next = 0, cursor = 0, order = [];
+    const flashes = new Map();
+    function schedule() {
+      cancelAnimationFrame(id);
+      id = requestAnimationFrame(draw);
+    }
+    function glitter() {
+      const scroll = Math.max(0, window.scrollY);
+      const distance = scroll - previous;
+      previous = scroll;
+      if (reduced.matches || scroll > parent.clientHeight * .8 || !scroll) {
+        if (!flashes.size) return;
+        flashes.clear();
+        next = 0;
+        schedule();
+        return;
+      }
+      if (distance <= 0 || !order.length) return;
+      const now = performance.now();
+      next = Math.max(now, next);
+      // Space out the individual glints even during a fast wheel gesture.
+      for (let n = 0; n < Math.ceil(distance / 3) && next < now + 180; n++) {
+        flashes.set(order[cursor++ % order.length], next);
+        next += 18;
+      }
+      schedule();
+    }
+    function draw(now = performance.now()) {
       const w = c.clientWidth,
         h = c.clientHeight,
-        cols = w < 600 ? 12 : w < 900 ? 18 : 26,
-        rows = h < 370 ? 7 : 10;
+        cols = hero ? Math.max(12, Math.round(w / (w < 600 ? 30 : 42))) : w < 600 ? 12 : w < 900 ? 18 : 26,
+        rows = hero ? Math.max(1, Math.round(h * cols / w)) : h < 370 ? 7 : 10;
+      if (!w || !h) return;
+      if (hero && order.length !== rows * cols) {
+        flashes.clear();
+        order = Array.from({length: rows * cols}, (_, i) => i);
+        for (let k = order.length - 1; k > 0; k--) {
+          const t = Math.floor(Math.random() * (k + 1));
+          [order[k], order[t]] = [order[t], order[k]];
+        }
+      }
+      for (const [key, start] of flashes) {
+        if (now - start >= 360 || reduced.matches) flashes.delete(key);
+      }
+      if (flashes.size) schedule();
       g.clearRect(0, 0, w, h);
       for (let j = 0; j < rows; j++)
         for (let i = 0; i < cols; i++) {
@@ -55,7 +96,10 @@ export function Grid() {
             b = (h * (j + 0.5)) / rows,
             odd = (i + j) % 2,
             f = clamp(1 - Math.hypot(a - x, b - y) / 175),
-            power = f * f * (3 - 2 * f);
+            start = flashes.get(j * cols + i),
+            age = now - start,
+            glint = age >= 0 ? Math.min(age / 65, (360 - age) / 295) : 0,
+            power = Math.max(glint, f * f * (3 - 2 * f));
           const size =
             Math.min((w / cols) * 0.58, (h / rows) * 0.66, 26) *
             (1 + power * 0.2);
@@ -64,7 +108,8 @@ export function Grid() {
           g.scale(size / 100, size / 100);
           if (odd) g.rotate(Math.PI);
           g.translate(-50, -50);
-          g.globalAlpha = 0.15 + 0.85 * power;
+          const base = hero && b > h * .71 ? .065 : .15;
+          g.globalAlpha = base + (1 - base) * power;
           g.fillStyle = !power ? "#8694aa" : odd ? "#2e7dff" : "white";
           if (power > 0.15) {
             g.shadowBlur = 16 * power;
@@ -99,26 +144,28 @@ export function Grid() {
     }
     const ro = new ResizeObserver(resize);
     ro.observe(c);
+    if (hero) window.addEventListener("scroll", glitter, { passive: true });
     parent.addEventListener("pointermove", move, {passive:true});
     parent.addEventListener("pointerdown", move, {passive:true});
     parent.addEventListener("pointercancel", leave);
     parent.addEventListener("pointerleave", leave);
     return () => {
       ro.disconnect();
+      if (hero) window.removeEventListener("scroll", glitter);
       cancelAnimationFrame(id);
       parent.removeEventListener("pointermove", move);
       parent.removeEventListener("pointerdown", move);
       parent.removeEventListener("pointercancel", leave);
       parent.removeEventListener("pointerleave", leave);
     };
-  }, []);
+  }, [hero]);
   return <canvas aria-hidden="true" ref={ref} />;
 }
 export function Hero() {
   return (
     <section className="intro">
       <div className="stage">
-        <Grid />
+        <Grid hero />
         <div className="mark" aria-hidden="true">
           {[0, 1, 2].map((i) => (
             <span key={i} style={{ "--i": i }}>

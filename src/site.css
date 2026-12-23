@@ -247,12 +247,12 @@ canvas {
   pointer-events: none;
 }
 .stage canvas {
-  width: min(92vw, 1540px);
-  height: 48%;
-  top: 22%;
-  margin: auto;
-  bottom: auto;
-  opacity: calc(1 - var(--scroll) * 2.6);
+  top: clamp(82px, 7.6vw, 130px);
+  height: calc(100% - clamp(82px, 7.6vw, 130px));
+  opacity: clamp(0, calc(1.45 - var(--scroll) * 1.6), 1);
+}
+@media (max-width: 850px) {
+  .stage canvas { top: 76px; height: calc(100% - 76px); }
 }
 .mark {
   position: absolute;
@@ -1164,9 +1164,7 @@ form small {
   .heroCaption {
     bottom: 13%;
   }
-  .stage canvas {
-    height: 40%;
-  }
+
   .intro {
     height: 109svh;
   }
