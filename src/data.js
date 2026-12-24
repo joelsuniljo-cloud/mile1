@@ -69,7 +69,7 @@ export const projects = [
   ],
   [
     "product-1",
-    "Lume",
+    "LUME",
     "AI Product Ads",
     "A beauty campaign combining a morning routine with close-ups of a skincare device.",
     32,
@@ -77,7 +77,7 @@ export const projects = [
   ],
   [
     "product-2",
-    "The Ingredient Story",
+    "Green Share Herbals",
     "AI Product Ads",
     "A product story told with motion graphics, narration and textured close-ups.",
     45,

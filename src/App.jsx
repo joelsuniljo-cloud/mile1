@@ -10,7 +10,7 @@ import {
   clamp,
 } from "./interactive";
 import { projects, flows, categories, contentDesk } from "./data";
-import { Send, Menu, X, Play } from "lucide-react";
+import { Menu, X, Play, Pause } from "lucide-react";
 const email = "hello@mile1.co.in";
 function Header({ path }) {
   const [open, toggle] = useState(false);
@@ -39,7 +39,7 @@ function Header({ path }) {
       </nav>
       <a
         href="/contact"
-        className="link"
+        className="link cta"
         aria-current={path === "/contact" ? "page" : undefined}
       >
         Get in touch
@@ -60,7 +60,7 @@ function Footer({ path }) {
   return (
     <footer>
       <span>Bengaluru, India</span>
-      {path != "/contact" && <a href="/contact">Start a project</a>}
+      {path != "/contact" && <a href="/contact" className="link cta">Start a project</a>}
       <a href="#top">Back to top ↑</a>
     </footer>
   );
@@ -167,9 +167,8 @@ function Contact({ brief = false }) {
             }
           />
         </label>
-        <button className="link">
+        <button className="link cta">
           {brief ? "Discuss your workflow" : "Open email draft"}{" "}
-          <Send size={21} color="#2E7DFF" />
         </button>
         <small role="status">
           {draft
@@ -192,7 +191,7 @@ function StudioHero({ home = false }) {
           The <em>Studio</em>
         </Tag>
         <p>Mile 1 is an independent AI production house in Bengaluru.</p>
-        <a href={home ? "/studio" : "#craft"} className="link">
+        <a href={home ? "/studio" : "#craft"} className="link cta">
           {home ? "Meet the studio" : "Inside our process"}
         </a>
       </div>
@@ -214,7 +213,7 @@ function Studio() {
             steel supplier, it might be the difference between two grades. We
             start there, then write the script and test the frames.
           </p>
-          <a href="/work" className="link">
+          <a href="/work" className="link cta">
             Browse our work
           </a>
         </div>
@@ -256,7 +255,7 @@ function Studio() {
             Custom applications, knowledge assistants and integrations that
             connect your existing business tools.
           </p>
-          <a href="/automation" className="link">
+          <a href="/automation" className="link cta">
             See automation examples
           </a>
         </div>
@@ -302,7 +301,7 @@ function ContentDeskFeature({ work = false }) {
           <Title id="desk-heading" className="deskTitle">Mile 1<br />Content <em className="deskAccent">Desk.</em></Title>
           <p className="deskLead">From a website to an approved month.</p>
           <p>One workspace to understand a brand, plan its content, create carousels and reels, and get client approvals. Built by Mile 1 for agencies and content teams.</p>
-          <a href="/work/content-desk" className="link">Explore the case study ↗</a>
+          <a href="/work/content-desk" className="link cta">Explore the case study</a>
         </div>
         <ContentDeskVideo />
       </div>
@@ -337,8 +336,8 @@ function ContentDeskCase() {
       <section className="deskOutcome">
         <h2>One connected workflow.</h2>
         <p>The result is a brand-aligned content plan, drafts and creative assets, plus a private review link that brings the client’s decisions back into the same workspace.</p>
-        <a className="link" href="/automation">Explore AI workflow automation ↗</a>
-        <a className="link" href="/contact">Discuss a similar build ↗</a>
+        <a className="link cta" href="/automation">Explore AI workflow automation</a>
+        <a className="link cta" href="/contact">Discuss a similar build</a>
       </section>
     </article>
   );
@@ -351,7 +350,7 @@ function Work() {
         <h1>
           Our <em>Work</em>
         </h1>
-        <button className="link" onClick={() => layout(!grid)}>
+        <button className="link cta" onClick={() => layout(!grid)}>
           {grid ? "Index view" : "Grid view"}
         </button>
       </div>
@@ -439,14 +438,79 @@ function Project({ item }) {
         height={tall ? 1280 : 720}
       />
       <div className="row">
-        <a className="link" href="/contact">
+        <a className="link cta" href="/contact">
           Start a project
         </a>
-        <a className="link" href={"/work/" + next[0]}>
+        <a className="link cta" href={"/work/" + next[0]}>
           Next · {next[1]}
         </a>
       </div>
     </article>
+  );
+}
+const featuredVideoIds = ["product-1", "ai-film", "avatar-6", "avatar-1", "product-2", "saas-explainer"];
+function PortfolioWall() {
+  const wall = useRef(null);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches || navigator.connection?.saveData) setPaused(true);
+    const reduceMotion = (event) => { if (event.matches) setPaused(true); };
+    motion.addEventListener?.("change", reduceMotion);
+    return () => motion.removeEventListener?.("change", reduceMotion);
+  }, []);
+  useEffect(() => {
+    const videos = [...(wall.current?.querySelectorAll("video") || [])];
+    const visible = new Set();
+    const sync = (video) => {
+      if (paused || document.hidden || !visible.has(video)) {
+        video.pause();
+      } else {
+        video.muted = true;
+        video.play()?.catch(() => {});
+      }
+    };
+    if (paused) {
+      videos.forEach((video) => video.pause());
+      return;
+    }
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.2) visible.add(entry.target);
+        else visible.delete(entry.target);
+        sync(entry.target);
+      }
+    }, { threshold: 0.2 });
+    videos.forEach((video) => observer.observe(video));
+    const onVisibility = () => videos.forEach(sync);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      videos.forEach((video) => video.pause());
+    };
+  }, [paused]);
+  return (
+    <section className="portfolioWall" aria-label="Featured video projects" ref={wall}>
+      <div className="portfolioMosaic">
+        {featuredVideoIds.map((id) => {
+          const [, name, category, , , portrait] = projects.find((project) => project[0] === id);
+          return (
+            <a className={"portfolioTile " + (portrait ? "tilePortrait" : "tileWide") + " tile-" + id} key={id} href={"/work/" + id} aria-label={"View " + name + " — " + category}>
+              <video src={"/previews/" + id + ".mp4"} poster={media(id)} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} disablePictureInPicture />
+              <div className="tileTitle"><span>{name}</span><Play aria-hidden="true" size={20} fill="currentColor" /></div>
+            </a>
+          );
+        })}
+      </div>
+      <div className="portfolioActions">
+        <a className="link cta portfolioCTA" href="/work">Full portfolio</a>
+        <button className="previewToggle" type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Play video previews" : "Pause video previews"}>
+          {paused ? <Play size={15} /> : <Pause size={15} />}<span>{paused ? "Play previews" : "Pause previews"}</span>
+        </button>
+      </div>
+    </section>
   );
 }
 function Home() {
@@ -459,7 +523,7 @@ function Home() {
             AI <em className="titleAccent">Video</em> Studio
           </h2>
           <p>AI-powered films, product ads, creator-led content and explainers. From the first frame to the final cut.</p>
-          <a href="/work" className="link">
+          <a href="/work" className="link cta">
             Explore our work
           </a>
         </div>
@@ -482,6 +546,7 @@ function Home() {
         >
           <img src={media("strip")} alt="" />
         </a>
+        <PortfolioWall />
       </section>
       <Workflows />
       <section id="services" className="pad pair development reveal">
@@ -507,7 +572,7 @@ function Home() {
               </p>
             </details>
           ))}
-          <a className="link" href="/contact">
+          <a className="link cta" href="/contact">
             Discuss a build
           </a>
         </div>

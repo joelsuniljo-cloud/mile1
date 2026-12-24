@@ -1586,3 +1586,195 @@ h1,h2,h3 {overflow-wrap:normal;word-break:normal;}
   .deskProcess ol {grid-template-columns:1fr;}
   .deskProcess li {border-left:0!important;padding-inline:0;}
 }
+
+/* Mile 1 stepped action system — cut from the brand mark. */
+.cta {
+  --step: 2.7rem;
+  --rise: .43rem;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 48px;
+  max-width: 100%;
+  padding: .97em 3.2em .72em 1.13em;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(.86rem, 1.08vw, 1.14rem);
+  font-weight: 650;
+  line-height: 1.25;
+  color: #fff;
+  text-decoration: none;
+  text-align: left;
+  vertical-align: middle;
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  margin: 0;
+  background: #3355ff;
+  clip-path: polygon(0 var(--rise), calc(100% - var(--step)) var(--rise), calc(100% - var(--step)) 0, 100% 0, 100% 100%, 0 100%);
+  transition: background .25s var(--ease);
+}
+.cta::after {
+  content: "";
+  position: absolute;
+  right: 1.05em;
+  top: 44%;
+  height: .89em;
+  width: .89em;
+  background: currentColor;
+  clip-path: polygon(0 100%, 100% 0, 100% 100%, 0 100%, 24% 84%, 84% 84%, 84% 25%, 24% 84%);
+  transform: translateY(-50%);
+  transition: transform .25s var(--ease);
+  pointer-events: none;
+}
+.cta:hover, .cta:focus-visible {color: #fff;}
+.cta:hover::before, .cta:focus-visible::before {background: #2441d9;}
+.cta:hover::after {transform: translateY(-65%);}
+.cta:focus-visible {outline: 2px solid #9cb3ff;outline-offset: 4px;}
+header > .cta {
+  --step: 2.2rem;
+  --rise: .35rem;
+  min-height: 42px;
+  font-size: .87em;
+  padding: .9em 2.75em .65em 1em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+header > .cta::after {right: .85em;}
+form .cta {align-self: flex-start;font-size: clamp(.95rem,1.1vw,1.2rem);}
+footer .cta {font-size: .83em;min-height: 40px;}
+
+/* Selection controls use the same stepped silhouette; arrows only on navigation/actions. */
+.tabs button, .collection a, .choices button, .process button, .previewToggle, .band button {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  color: #d2d4dc;
+  padding: .83em .8em .6em;
+  min-height: 38px;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.tabs button::before, .collection a::before, .choices button::before, .process button::before, .previewToggle::before, .band button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  z-index: -1;
+  display: block;
+  border-radius: 0;
+  background: #1d1e24;
+  clip-path: polygon(0 4px, calc(100% - 20px) 4px, calc(100% - 20px) 0, 100% 0, 100% 100%, 0 100%);
+  transition: background .2s var(--ease);
+}
+.tabs button[aria-pressed="true"], .choices button[aria-pressed="true"], .process button[aria-pressed="true"],
+.tabs button:hover, .collection a:hover, .choices button:hover, .process button:hover, .previewToggle:hover, .band button:hover {color: #fff;}
+.tabs button[aria-pressed="true"]::before, .choices button[aria-pressed="true"]::before, .process button[aria-pressed="true"]::before {background: #3355ff;}
+.tabs button:hover::before, .collection a:hover::before, .choices button:hover::before, .process button:hover::before, .previewToggle:hover::before, .band button:hover::before {background: #2c3c88;}
+.tabs {flex-wrap: wrap;gap: .55em;}
+.tabs button, .collection a {font-size: clamp(.78rem,1vw,1rem);white-space: normal;text-align: center;}
+.choices button, .process button {margin-block: 3px;min-height: 44px;}
+.band button {padding: .75rem;min-width: 44px;}
+.previewToggle {display: inline-flex;gap: .5em;align-items: center;font-size: .75rem;white-space: nowrap;}
+
+/* Featured studio portfolio — four widescreen projects, two portrait projects. */
+.portfolioWall {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: clamp(6px, 1.1vw, 18px);
+}
+.portfolioMosaic {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: clamp(140px, 16vw, 290px);
+  gap: clamp(5px, .65vw, 12px);
+  position: relative;
+}
+.portfolioMosaic::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 -1px;
+  height: 33%;
+  background: linear-gradient(180deg, transparent, var(--bg));
+  pointer-events: none;
+}
+.portfolioTile {
+  position: relative;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  background: #15151a;
+}
+.portfolioTile.tileWide {grid-column: span 2;}
+.portfolioTile video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+.tile-avatar-1 video {object-position: 50% 34%;}
+.tile-avatar-6 video {object-position: 50% 52%;}
+.tileTitle {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: .5em;
+  color: #fff;
+  background: #3355ff;
+  padding: clamp(12px, 1.7vw, 28px);
+  opacity: 0;
+  transform: translateY(9%);
+  transition: opacity .28s var(--ease), transform .35s var(--ease);
+  font: 650 clamp(1rem, 2vw, 2.5rem)/1.04 "Syne", Arial, sans-serif;
+}
+.tileTitle svg {flex: 0 0 auto;}
+.portfolioTile:is(:hover,:focus-visible) .tileTitle {opacity: 1;transform: none;}
+.portfolioTile:focus-visible {z-index: 4;outline-offset: -3px;}
+.portfolioActions {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1em;
+  margin-top: clamp(4px, 1.25vw, 24px);
+}
+.portfolioCTA {grid-column: 2;}
+.portfolioActions .previewToggle {justify-self: end;}
+@media (max-width: 850px) {
+  header {gap: 14px;}
+  header > .cta {font-size: .74rem;min-height: 39px;--step: 1.85rem;--rise: .3rem;padding: .83em 2.5em .61em .85em;}
+  header > .cta::after {right: .72em;}
+  .portfolioMosaic {grid-template-columns: repeat(2,minmax(0,1fr));grid-auto-rows: auto;}
+  .portfolioTile, .portfolioTile.tileWide {grid-column: span 1;aspect-ratio: 4/3;}
+  .portfolioMosaic::after {height: 22%;}
+  .portfolioActions {gap: .6em;display: flex;flex-wrap: wrap;justify-content: center;}
+  .portfolioActions .previewToggle {margin-left: auto;}
+  .tabs button, .collection a {font-size: .78rem;}
+}
+@media (max-width: 480px) {
+  header {gap: 10px;}
+  .portfolioActions {flex-direction: column;gap: .6em;}
+  .portfolioActions .previewToggle {margin-left: 0;}
+  .choices button, .process button {min-height: 36px;}
+  footer .cta {font-size: .72rem;padding-right: 2.7em;}
+}
+@media (hover: none), (pointer: coarse) {
+  .tileTitle {inset: auto 0 0;background: #3355ffe8;opacity: 1;transform: none;padding: 9px 10px;font-size: clamp(.8rem, 3vw, 1rem);}
+  .tileTitle svg {width: 14px;height: 14px;}
+  .portfolioMosaic::after {height: 13%;opacity: .68;}
+}

@@ -248,7 +248,7 @@ export function Industries() {
           ))}
         </div>
         <p aria-live="polite">{industries[active][1]}</p>
-        <a className="link" href={industries[active][2]}>
+        <a className="link cta" href={industries[active][2]}>
           {industries[active][2] === "/contact"
             ? "Discuss your project"
             : "View example"}
@@ -451,8 +451,8 @@ export function Workflows({ full = false }) {
         <div>
           <h3>{title}</h3>
           {!full && <p>{copy}</p>}
-          <button className="link" onClick={() => replay(key + 1)}>
-            <Play size={13} fill="currentColor" /> Replay demo
+          <button className="link cta" onClick={() => replay(key + 1)}>
+            Replay demo
           </button>
         </div>
         {full && pic !== 5 && (
@@ -481,7 +481,7 @@ export function Workflows({ full = false }) {
       </div>
       <div className="row">
         <small>Illustrative workflow</small>
-        <a className="link" href={full ? "#enquire" : "/automation"}>
+        <a className="link cta" href={full ? "#enquire" : "/automation"}>
           {full ? "Discuss your workflow" : "Explore automation"}
         </a>
       </div>
@@ -548,7 +548,7 @@ export function Roller() {
       </div>
       <div className="row">
         <p>We build AI workflows for the tasks your team repeats.</p>
-        <a className="link" href="#workflows">
+        <a className="link cta" href="#workflows">
           Explore workflows
         </a>
       </div>
