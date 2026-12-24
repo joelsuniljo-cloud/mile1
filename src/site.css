@@ -145,20 +145,23 @@ nav {
   transform: translateX(-50%);
   gap: 4vw;
 }
+/* The supplied artwork has transparent padding. Crop only that padding in the navbar. */
 .brand {
-  display: flex;
-  align-items: center;
-  font-size: 1.55em;
-  font-weight: 560;
-  letter-spacing: -0.06em;
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(150px, 13vw, 200px);
+  aspect-ratio: 773 / 197;
+  overflow: hidden;
 }
 .brand img {
-  width: 1.54em;
-  margin-left: -0.25em;
-}
-.brand img:only-child {
-  width: clamp(92px, 8.8vw, 144px);
-  margin-left: -1vw;
+  position: absolute;
+  width: 196.6365%;
+  max-width: none;
+  height: auto;
+  left: -7.762%;
+  top: -32.487%;
+  margin: 0;
 }
 [aria-current],
 [aria-pressed="true"] {
@@ -879,8 +882,8 @@ form small {
     height: 76px;
     gap: 20px;
   }
-  .brand img:only-child {
-    width: 76px;
+  .brand {
+    width: clamp(105px, 34vw, 150px);
   }
   .menu {
     display: flex;
@@ -1059,9 +1062,6 @@ form small {
 @media (max-width: 570px) {
   :root {
     --gap: 5vw;
-  }
-  .brand {
-    font-size: 1.2em;
   }
   header {
     font-size: 0.9rem;
@@ -1518,7 +1518,6 @@ em {font-family:inherit; font-style:normal; font-weight:inherit; font-size:1em; 
 .contactIntro em,.selected em,.contact em {font-size:1em;}
 header,nav {font-weight:500;}
 button,.link {font-weight:600;}
-.brand {font-family:"Syne",Arial,sans-serif;font-weight:700;}
 .shelf h3 {font-weight:600;}
 .example strong {font-weight:600;}
 .selected h2 {font-size:clamp(2.8rem,6.6vw,8rem);}

@@ -22,13 +22,7 @@ function Header({ path }) {
       }}
     >
       <a href="/" className="brand" aria-label="Mile 1 home">
-        {path === "/contact" ? (
-          <img src={media("stack")} alt="Mile 1 Start Right" />
-        ) : (
-          <>
-            {path != "/automation" && <img src={media("icon")} alt="" />}Mile 1
-          </>
-        )}
+        <img src="/media/logo-horizontal.webp" alt="Mile 1 Start Right" width={1520} height={320} />
       </a>
       <nav id="links">
         {["Work", "Studio", "Automation"].map((l) => (
