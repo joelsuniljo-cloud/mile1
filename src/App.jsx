@@ -278,7 +278,7 @@ const anchors = [
   "films",
   "cinematic-reel",
 ];
-function ContentDeskVideo() {
+function ContentDeskVideo({ caption = "Product walkthrough" }) {
   return (
     <figure className="deskVideo">
       <video
@@ -293,7 +293,7 @@ function ContentDeskVideo() {
         <source src="/cases/content-desk.mp4" type="video/mp4" />
         Your browser does not support video playback. <a href="/cases/content-desk.mp4">Watch the walkthrough</a>.
       </video>
-      <figcaption><span>Product walkthrough</span><span>01:02</span></figcaption>
+      <figcaption><span>{caption}</span><span>01:02</span></figcaption>
     </figure>
   );
 }
@@ -517,14 +517,7 @@ function Home() {
             Discuss a build
           </a>
         </div>
-        <figure>
-          <img
-            loading="lazy"
-            src="/media/development.svg"
-            alt="Illustrative custom AI application with document search, integrations and review interface"
-          />
-          <figcaption>Custom AI application · Interface concept</figcaption>
-        </figure>
+        <ContentDeskVideo caption="Mile 1 Content Desk · Product walkthrough" />
       </section>
       <Industries />
       <Process />
