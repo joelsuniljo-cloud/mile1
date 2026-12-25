@@ -1,4 +1,5 @@
 import Studio from "./Studio";
+import { mountReel } from "./reel";
 import React, { useEffect, useState, useRef } from "react";
 import {
   Grid,
@@ -448,6 +449,21 @@ function PortfolioWall() {
     </section>
   );
 }
+function HomeReel() {
+  const reel = useRef(null);
+  useEffect(() => mountReel(reel.current, { compact: true }), []);
+  return (
+    <div ref={reel} className="homeReel reelStage" role="region" aria-label="Interactive film reel">
+      <canvas tabIndex={0} aria-label="Drag the film or use left and right arrow keys to choose a project" />
+      <div className="reelBar">
+        <button type="button" aria-label="Pause reel">Ⅱ</button>
+        <output aria-live="off">02 / 06　Khalli Walli</output>
+        <a className="link cta" href="/work/ai-film">Watch film</a>
+      </div>
+      <small className="reelHint">Drag the film</small>
+    </div>
+  );
+}
 function Home() {
   return (
     <>
@@ -462,11 +478,7 @@ function Home() {
             Explore our work
           </a>
         </div>
-        <a href="/work" className="mask rooftop">
-          <img
-            src="/media/studio-rooftop.webp" alt="Two people overlooking the city from a rooftop at night"
-          />
-        </a>
+        <HomeReel />
         <a
           className="film"
           href="/work"

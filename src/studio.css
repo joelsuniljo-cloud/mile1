@@ -99,3 +99,31 @@
 .reelStage canvas,.reelBar{z-index:1}
 .reelBar{z-index:2}
 .reelIntro,.reelNow{z-index:2}
+
+
+/* The same living film reel, fitted to the homepage's Studio feature. */
+.selected > .homeReel {
+  position: relative;
+  top: auto;
+  height: clamp(260px, 31vw, 560px);
+  min-width: 0;
+  width: 100%;
+  background: radial-gradient(ellipse at 50% 46%, #142966 0%, #081126 36%, transparent 72%);
+  container-type: normal;
+  overflow: hidden;
+}
+.homeReel::before, .homeReel::after {display:none}
+.homeReel canvas {height:100%;width:100%}
+.homeReel canvas:focus-visible {outline-offset:-3px}
+.homeReel .reelBar {left:3%;right:3%;bottom:4%;gap:8px}
+.homeReel .reelBar output {font-size:clamp(10px,.8vw,13px);letter-spacing:0;min-width:0;overflow-wrap:anywhere}
+.homeReel .reelBar button {width:34px;height:34px;font-size:14px}
+.homeReel .reelBar .cta {min-height:38px;white-space:nowrap;flex:none;font-size:clamp(11px,.85vw,14px)}
+.homeReel .reelHint {top:8%;bottom:auto;z-index:2;white-space:nowrap;font:11px/1.4 monospace;text-transform:uppercase;letter-spacing:.09em;pointer-events:none}
+@media(max-width:850px) {
+  .selected > .homeReel {height:clamp(245px, 41vw, 420px)}
+  .homeReel .reelHint {display:block}
+}
+@media(max-width:570px) {
+  .selected > .homeReel {height:clamp(245px, 75vw, 350px)}
+}
