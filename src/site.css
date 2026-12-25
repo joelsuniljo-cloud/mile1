@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap");
 :root {
   --bg: #050507;
   --blue: #2e7dff;
@@ -1511,7 +1511,7 @@ form small {
 
 /* Mile 1 — creative typography */
 body {font-family: "Manrope", Arial, sans-serif; font-weight:400; letter-spacing:-.015em;}
-h1,h2,h3 {font-family:"Syne", Arial, sans-serif; font-weight:600; letter-spacing:-.045em; line-height:1.05; overflow-wrap:break-word;}
+h1,h2,h3 {font-family:"Inter", Arial, sans-serif; font-weight:600; letter-spacing:-.045em; line-height:1.05; overflow-wrap:break-word;}
 .heroCaption h1 {font-weight:700; font-size:clamp(2rem,4.2vw,6rem);}
 em {font-family:inherit; font-style:normal; font-weight:inherit; font-size:1em; line-height:inherit; letter-spacing:inherit;}
 .selected em,.contact em,.studioHero em,.development em {margin-left:0;}
@@ -1546,7 +1546,7 @@ h1,h2,h3 {overflow-wrap:normal;word-break:normal;}
 .deskIntro .deskTitle,.group .deskIntro .deskTitle {font-size:clamp(2rem,4.7vw,6.5rem);letter-spacing:-.065em;line-height:1.04;overflow-wrap:normal;text-wrap:initial;}
 .deskAccent {color:#3355ff;font-style:italic;font-synthesis:style;}
 .deskIntro p {font-size:.96em;}
-.deskIntro .deskLead {font-family:"Syne",Arial,sans-serif;font-size:clamp(1.2rem,1.7vw,2rem);font-weight:600;color:inherit;line-height:1.24;letter-spacing:-.035em;margin:1.2em 0 .5em;text-wrap:initial;}
+.deskIntro .deskLead {font-family:"Inter",Arial,sans-serif;font-size:clamp(1.2rem,1.7vw,2rem);font-weight:600;color:inherit;line-height:1.24;letter-spacing:-.035em;margin:1.2em 0 .5em;text-wrap:initial;}
 .workPage .collection {flex-wrap:wrap;justify-content:flex-start;gap:.8em 2vw;}
 .deskVideo {margin:0;}
 .deskVideo video {width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#101014;border:1px solid var(--line);display:block;}
@@ -1741,7 +1741,7 @@ footer .cta {font-size: .83em;min-height: 40px;}
   opacity: 0;
   transform: translateY(9%);
   transition: opacity .28s var(--ease), transform .35s var(--ease);
-  font: 650 clamp(1rem, 2vw, 2.5rem)/1.04 "Syne", Arial, sans-serif;
+  font: 650 clamp(1rem, 2vw, 2.5rem)/1.04 "Inter", Arial, sans-serif;
 }
 .tileTitle svg {flex: 0 0 auto;}
 .portfolioTile:is(:hover,:focus-visible) .tileTitle {opacity: 1;transform: none;}
@@ -1778,3 +1778,10 @@ footer .cta {font-size: .83em;min-height: 40px;}
   .tileTitle svg {width: 14px;height: 14px;}
   .portfolioMosaic::after {height: 13%;opacity: .68;}
 }
+
+/* Sitewide cinematic heading system */
+:root { --heading-font: "Inter", Arial, sans-serif; --accent-font: "Playfair Display", Georgia, serif; }
+h1,h2,h3,.heroCaption h1,.shelf h3,.reelName {font-family:var(--heading-font);font-weight:800;letter-spacing:-.065em;}
+h1 em,h2 em,h3 em {font-family:var(--accent-font);font-style:italic;font-weight:500;letter-spacing:-.04em;color:#3355ff;font-synthesis:none;}
+.tileTitle,.deskIntro .deskLead {font-family:var(--heading-font);}
+.industries h2 {white-space:normal;}
