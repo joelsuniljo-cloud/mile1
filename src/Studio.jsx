@@ -45,9 +45,9 @@ export default function Studio(){
  return <div className="studioPage">
  <section className="reel" ref={reel}><div className="reelStage">
  <div className="reelIntro"><small>The Studio / Mile 1</small><h1>AI is the tool.<br/><em>Ideas</em> are the advantage.</h1><p>We bring together creative strategy, human insight, storytelling and AI-powered production to create content that serves a purpose.</p></div>
- <div className="reelNow"><small>On the timeline</small><div className="reelName">Khalli Walli</div></div>
+ <div className="reelNow"><small>On the timeline</small><div className="reelName">Plan for 2027</div></div>
  <canvas tabIndex={0} aria-label="Drag the film or use left and right arrow keys to choose a project"/>
- <div className="reelBar"><button aria-label="Pause reel">Ⅱ</button><output aria-live="off">02 / 06　Khalli Walli</output><small className="reelHint">Drag the film</small><a className="link cta" href="/work/ai-film">Watch film</a></div>
+ <div className="reelBar"><button aria-label="Pause reel">Ⅱ</button><output aria-live="off">01 / 07　Plan for 2027</output><small className="reelHint">Drag the film</small><a className="link cta" href="/work/plan-for-2027">Watch film</a></div>
  </div></section>
  <section className="pad reveal"><h2>Anyone can generate.<br/><em>Not everyone can create.</em></h2><p>Knowing what to create, why it matters, and how it connects with an audience is where the real work begins.</p>
  <div className="three">{['What to create','Why it matters','How it connects'].map((v,i)=><div key={v}><small>0{i+1}</small>{v}</div>)}</div></section>

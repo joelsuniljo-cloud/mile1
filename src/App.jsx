@@ -384,7 +384,7 @@ function Project({ item }) {
     </article>
   );
 }
-const featuredVideoIds = ["product-1", "ai-film", "avatar-6", "avatar-1", "product-2", "saas-explainer"];
+const featuredVideoIds = ["plan-for-2027", "product-1", "ai-film", "avatar-6", "avatar-1", "product-2", "saas-explainer"];
 function PortfolioWall() {
   const wall = useRef(null);
   const [paused, setPaused] = useState(false);
@@ -457,8 +457,8 @@ function HomeReel() {
       <canvas tabIndex={0} aria-label="Drag the film or use left and right arrow keys to choose a project" />
       <div className="reelBar">
         <button type="button" aria-label="Pause reel">Ⅱ</button>
-        <output aria-live="off">02 / 06　Khalli Walli</output>
-        <a className="link cta" href="/work/ai-film">Watch film</a>
+        <output aria-live="off">01 / 07　Plan for 2027</output>
+        <a className="link cta" href="/work/plan-for-2027">Watch film</a>
       </div>
       <small className="reelHint">Drag the film</small>
     </div>

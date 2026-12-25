@@ -3,6 +3,14 @@ import { renderToString } from "react-dom/server";
 import { createServer } from "vite";
 import fs from "node:fs";
 import { pages, projects, contentDesk } from "./src/data.js";
+// The repository stores this film in upload-sized pieces. Reassemble the
+// original web-optimized MP4 byte-for-byte before generating video metadata.
+const filmParts = ["00", "01", "02"].map(part =>
+  fs.readFileSync("media-source/plan-for-2027.mp4.part-" + part)
+);
+fs.mkdirSync("dist/cases", { recursive: true });
+fs.writeFileSync("dist/cases/plan-for-2027.mp4", Buffer.concat(filmParts));
+
 const base = "https://mile1.co.in";
 const site = await createServer({
   server: { middlewareMode: true, hmr: false },

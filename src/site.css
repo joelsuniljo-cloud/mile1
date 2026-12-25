@@ -1785,3 +1785,7 @@ h1,h2,h3,.heroCaption h1,.shelf h3,.reelName {font-family:var(--heading-font);fo
 h1 em,h2 em,h3 em {font-family:var(--accent-font);font-style:italic;font-weight:500;letter-spacing:-.04em;color:#3355ff;font-synthesis:none;}
 .tileTitle,.deskIntro .deskLead {font-family:var(--heading-font);}
 .industries h2 {white-space:normal;}
+
+/* Seven featured projects: three widescreen films above a mixed-format row. */
+@media(min-width:851px){.portfolioMosaic{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:850px){.portfolioMosaic .portfolioTile:last-child{grid-column:1/-1;aspect-ratio:16/9}}

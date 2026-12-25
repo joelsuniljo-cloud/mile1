@@ -116,6 +116,14 @@ export const projects = [
     false,
   ],
   [
+    "plan-for-2027",
+    "Plan for 2027",
+    "AI Films",
+    "A cinematic short following a young man, his imagined companions and a list of plans for the new year.",
+    136,
+    false,
+  ],
+  [
     "ai-film",
     "Khalli Walli",
     "AI Films",
