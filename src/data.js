@@ -211,7 +211,7 @@ export const pages = {
   ],
   "/studio": [
     "The Studio | AI Production House in Bengaluru | Mile 1",
-    "See how we develop a creative brief, storyboard, visual direction and final film.",
+    "Inside Mile 1’s Bengaluru studio, explore how creative strategy, consumer psychology and art direction shape AI films, product ads and brand stories.",
   ],
   "/automation": [
     "AI Workflow Automation & AI Agent Development | Mile 1",

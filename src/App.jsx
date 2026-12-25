@@ -1,3 +1,4 @@
+import Studio from "./Studio";
 import React, { useEffect, useState, useRef } from "react";
 import {
   Grid,
@@ -196,72 +197,6 @@ function StudioHero({ home = false }) {
         </a>
       </div>
     </section>
-  );
-}
-function Studio() {
-  return (
-    <>
-      <StudioHero />
-      <section className="pad pair reveal" id="craft">
-        <h2>
-          Every film starts with a <em>question.</em>
-        </h2>
-        <div>
-          <h3>What should someone understand, feel or do after watching?</h3>
-          <p>
-            For a product launch, it might be the feel of a fragrance. For a
-            steel supplier, it might be the difference between two grades. We
-            start there, then write the script and test the frames.
-          </p>
-          <a href="/work" className="link cta">
-            Browse our work
-          </a>
-        </div>
-      </section>
-      <section className="pad craft reveal">
-        <h2>
-          Inside the <em>process</em>
-        </h2>
-        <div>
-          {["Storyboard", "Look development", "Final cut"].map((l, i) => (
-            <figure key={l}>
-              <img
-                loading="lazy"
-                src={media(["board", "look", "cut"][i])}
-                alt={"Coastal scene concept — " + l}
-              />
-              <figcaption>{l}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <p>
-          Concept study · One coastal scene, from the first pencil sketch to the
-          final grade.
-        </p>
-      </section>
-      <section className="pad pair">
-        <h2>
-          What we <em>make</em>
-        </h2>
-        <div>
-          <h3>AI video production</h3>
-          <p>
-            Product ads, creator-style reels, CGI concepts, animated explainers
-            and SaaS walkthroughs. We plan each cut for its platform, from
-            vertical ads to widescreen demos.
-          </p>
-          <h3>AI development</h3>
-          <p>
-            Custom applications, knowledge assistants and integrations that
-            connect your existing business tools.
-          </p>
-          <a href="/automation" className="link cta">
-            See automation examples
-          </a>
-        </div>
-      </section>
-      <Touch />
-    </>
   );
 }
 const anchors = [
