@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap");
 :root {
   --bg: #050507;
   --blue: #2e7dff;
@@ -1510,7 +1510,7 @@ form small {
 .mask.rooftop:hover::before { transform: scale(1.035); }
 
 /* Mile 1 — creative typography */
-body {font-family: "Manrope", Arial, sans-serif; font-weight:400; letter-spacing:-.015em;}
+body {font-family: "DM Sans", Arial, sans-serif; font-weight:400; letter-spacing:-.015em;}
 h1,h2,h3 {font-family:"Inter", Arial, sans-serif; font-weight:600; letter-spacing:-.045em; line-height:1.05; overflow-wrap:break-word;}
 .heroCaption h1 {font-weight:700; font-size:clamp(2rem,4.2vw,6rem);}
 em {font-family:inherit; font-style:normal; font-weight:inherit; font-size:1em; line-height:inherit; letter-spacing:inherit;}
@@ -1599,7 +1599,7 @@ h1,h2,h3 {overflow-wrap:normal;word-break:normal;}
   min-height: 48px;
   max-width: 100%;
   padding: .97em 3.2em .72em 1.13em;
-  font-family: "Manrope", Arial, sans-serif;
+  font-family: "DM Sans", Arial, sans-serif;
   font-size: clamp(.86rem, 1.08vw, 1.14rem);
   font-weight: 650;
   line-height: 1.25;
