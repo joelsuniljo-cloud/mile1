@@ -1,8 +1,8 @@
 export const categories = [
-  "AI Avatar/UGC",
-  "AI Product Ads",
-  "AI Explainer",
   "AI Films",
+  "AI Product Ads",
+  "AI UGC/Avatar",
+  "AI Explainer",
   "AI Cinematic Reel",
 ];
 export const contentDesk = {
@@ -22,7 +22,7 @@ export const projects = [
   [
     "avatar-1",
     "City Ride",
-    "AI Avatar/UGC",
+    "AI UGC/Avatar",
     "A street interview filmed from the back of a moving auto rickshaw.",
     23,
     true,
@@ -30,7 +30,7 @@ export const projects = [
   [
     "avatar-2",
     "Founder Two",
-    "AI Avatar/UGC",
+    "AI UGC/Avatar",
     "A founder introduction with a wide-angle view inside a creative studio.",
     18,
     true,
@@ -38,7 +38,7 @@ export const projects = [
   [
     "avatar-3",
     "Study Abroad",
-    "AI Avatar/UGC",
+    "AI UGC/Avatar",
     "A presenter walks through common mistakes in student applications.",
     51,
     true,
@@ -46,7 +46,7 @@ export const projects = [
   [
     "avatar-4",
     "The Hook",
-    "AI Avatar/UGC",
+    "AI UGC/Avatar",
     "A cinematic character-led introduction about grabbing attention in the first few seconds.",
     45,
     true,
@@ -54,7 +54,7 @@ export const projects = [
   [
     "avatar-5",
     "Aller France",
-    "AI Avatar/UGC",
+    "AI UGC/Avatar",
     "A presenter takes viewers through Paris in a study-abroad campaign.",
     38,
     true,
@@ -62,7 +62,7 @@ export const projects = [
   [
     "avatar-6",
     "The Chair",
-    "AI Avatar/UGC",
+    "AI UGC/Avatar",
     "A presenter turns an everyday plastic chair into the focus of a product pitch.",
     40,
     true,

@@ -201,10 +201,10 @@ function StudioHero({ home = false }) {
   );
 }
 const anchors = [
-  "avatar-ugc",
-  "product-ads",
-  "explainer",
   "films",
+  "product-ads",
+  "avatar-ugc",
+  "explainer",
   "cinematic-reel",
 ];
 function ContentDeskVideo({ caption = "Product walkthrough" }) {
@@ -230,11 +230,11 @@ function ContentDeskFeature({ work = false }) {
   const Title = work ? "h3" : "h2";
   return (
     <section className={work ? "group deskFeature" : "pad deskFeature"} id="content-desk" aria-labelledby="desk-heading">
-      {work && <div className="row deskCategory"><h2>AI Workflow Automation</h2><small>1 case study</small></div>}
+      {work && <div className="row deskCategory"><h2><AccentWords text="AI Workflow Automation" /></h2><small>1 case study</small></div>}
       <div className="deskLayout">
         <div className="deskIntro">
           <small className="deskKicker">AI workflow automation · In-house product</small>
-          <Title id="desk-heading" className="deskTitle">Mile 1<br />Content <em className="deskAccent">Desk.</em></Title>
+          <Title id="desk-heading" className="deskTitle">{work ? <><AccentWords text="Mile 1" /><br /><AccentWords text="Content Desk." /></> : <>Mile 1<br />Content <em className="deskAccent">Desk.</em></>}</Title>
           <p className="deskLead">From a website to an approved month.</p>
           <p>One workspace to understand a brand, plan its content, create carousels and reels, and get client approvals. Built by Mile 1 for agencies and content teams.</p>
           <a href="/work/content-desk" className="link cta">Explore the case study</a>
@@ -278,6 +278,11 @@ function ContentDeskCase() {
     </article>
   );
 }
+function AccentWords({ text }) {
+  return text.split(/\s+/).map((word, i) => (
+    <React.Fragment key={i}>{i > 0 && " "}{i % 2 === 1 ? <em>{word}</em> : word}</React.Fragment>
+  ));
+}
 function Work() {
   const [grid, layout] = useState(true);
   return (
@@ -303,7 +308,7 @@ function Work() {
         return (
           <section className="group" id={anchors[i]} key={type}>
             <div className="row">
-              <h2>{type}</h2>
+              <h2><AccentWords text={type} /></h2>
               <small>
                 {videos.length} {videos.length === 1 ? "video" : "videos"}
               </small>
@@ -329,8 +334,8 @@ function Work() {
                     </span>
                   </div>
                   <div className="row">
-                    <h3>{name}</h3>
-                    <small>00:{String(duration).padStart(2, "0")}</small>
+                    <h3><AccentWords text={name} /></h3>
+                    <small>{String(Math.floor(duration / 60)).padStart(2, "0")}:{String(duration % 60).padStart(2, "0")}</small>
                   </div>
                 </a>
               ))}
@@ -347,7 +352,8 @@ function Work() {
 }
 function Project({ item }) {
   const [id, name, type, desc, duration, tall] = item;
-  const next = projects[(projects.indexOf(item) + 1) % projects.length];
+  const orderedProjects = categories.flatMap(category => projects.filter(project => project[2] === category));
+  const next = orderedProjects[(orderedProjects.indexOf(item) + 1) % orderedProjects.length];
   return (
     <article className={"pad watch " + (tall ? "vertical" : "")}>
       <div>
