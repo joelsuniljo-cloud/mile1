@@ -493,7 +493,8 @@ function Pricing() {
   return <div className="pad pricingPage">
     <h1>AI video <em>pricing.</em></h1>
     <p className="startingRate">Starting at <strong>₹750</strong> for 15 seconds</p>
-    <section className="priceDesk" aria-label="Monthly video pricing calculator">
+    <h2 id="calculator-title" style={{fontSize:"clamp(1.2rem, 1.65vw, 1.65rem)", marginBottom:"0.75rem", letterSpacing:"-0.035em"}}>Pricing calculator</h2>
+    <section className="priceDesk" aria-labelledby="calculator-title" style={{marginTop:0}}>
       <div>
         <Quantity label="Seconds per video" min={15} value={seconds} set={setSeconds}/>
         <Quantity label="Videos per month" min={1} value={videos} set={setVideos}/>
