@@ -22,6 +22,73 @@ const work=[
 ['product-1','LUME','Beauty & product storytelling','Introduce a skincare device in a way that feels familiar.','An unexpected video call gives the morning routine a deadline.','Warm bedroom light carries through to the product close-ups. The cut from the laptop to the device gives the viewer a reason to look closer.'],
 ['ai-film','Khalli Walli','Narrative filmmaking','Build tension between two characters on a rooftop.','The space between the characters tells us as much as their dialogue.','A wide shot establishes the city and the distance between them. The edit moves closer as the conversation unfolds, holding on reactions under the same string lights.'],
 ['product-2','Green Share Herbals','Product communication','Make an ingredient-led product story easy to follow.','A familiar moment at a desk gives viewers a way into the story.','Simple line drawings introduce the everyday problem. The film then switches to warm, textured close-ups of the ingredients, giving each one a moment on screen.']]
+const comparisonShots = [
+ ['arjun-sofa','Plan for 2027','Arjun on the sofa with his AI companions','plan-for-2027'],
+ ['arjun-ai','Plan for 2027','Arjun and his floating AI companion','plan-for-2027'],
+ ['riya-door','Plan for 2027','Riya speaking to Arjun at the doorway','plan-for-2027'],
+ ['arjun-riya','Plan for 2027','Arjun and Riya sharing a New Year moment','plan-for-2027'],
+ ['khalli-dialogue','Khalli Walli','The older character speaking on the rooftop','ai-film'],
+ ['khalli-reaction','Khalli Walli','The younger character reacting during the conversation','ai-film'],
+ ['khalli-two-shot','Khalli Walli','The two characters facing each other on the rooftop','ai-film'],
+ ['lume-laptop','LUME','The protagonist looking at her laptop','product-1'],
+ ['lume-product','LUME','The protagonist applying the skincare device','product-1'],
+]
+function CreativeComparison(){
+ const wall=useRef(null),[paused,setPaused]=useState(false)
+ useEffect(()=>{
+  const preference=window.matchMedia('(prefers-reduced-motion: reduce)')
+  if(preference.matches||navigator.connection?.saveData)setPaused(true)
+  const change=e=>{if(e.matches)setPaused(true)}
+  preference.addEventListener?.('change',change)
+  return()=>preference.removeEventListener?.('change',change)
+ },[])
+ useEffect(()=>{
+  const videos=[...wall.current.querySelectorAll('video')]
+  const visible=new Set()
+  const sync=video=>{
+   if(paused||document.hidden||!visible.has(video))video.pause()
+   else {video.muted=true;video.play()?.catch(()=>{})}
+  }
+  if(paused){videos.forEach(v=>v.pause());return}
+  if(!('IntersectionObserver' in window))return
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(({target,isIntersecting,intersectionRatio})=>{
+    if(isIntersecting&&intersectionRatio>=.35)visible.add(target)
+    else visible.delete(target)
+    sync(target)
+   })
+  },{threshold:.35})
+  videos.forEach(v=>observer.observe(v))
+  const visibility=()=>videos.forEach(sync)
+  document.addEventListener('visibilitychange',visibility)
+  return()=>{observer.disconnect();document.removeEventListener('visibilitychange',visibility);videos.forEach(v=>v.pause())}
+ },[paused])
+ return <section className="pad creativeComparison" aria-label="AI slop versus Mile 1">
+  <div className="comparisonColumns" ref={wall}>
+   <div className="comparisonSide slopSide">
+    <div className="comparisonHeading"><h2>AI <em>Slop.</em></h2><p>Generation-first content.</p></div>
+    <div className="slopFrames">
+     <figure><img src="/media/studio-comparison/slop-1.webp" loading="lazy" alt="Stylised animated fruit characters in a decorated wedding setting" width="335" height="597"/></figure>
+     <figure><img src="/media/studio-comparison/slop-2.webp" loading="lazy" alt="Stylised animated family characters in a rural courtyard" width="335" height="597"/></figure>
+    </div>
+    <p className="comparisonNote">Example imagery for visual comparison.</p>
+   </div>
+   <span className="comparisonVs" aria-hidden="true">VS</span>
+   <div className="comparisonSide mileSide">
+    <div className="comparisonHeading"><h2>Mile <em>1.</em></h2><p>Story-first production.</p></div>
+    <div className="comparisonFrames">
+     {comparisonShots.map(([id,project,description,slug])=>
+      <a key={id} href={'/work/'+slug} className="comparisonShot" aria-label={project+' — '+description+'. Watch film.'}>
+       <video src={'/previews/studio-comparison/'+id+'.mp4'} poster={'/media/studio-comparison/'+id+'.webp'} muted loop playsInline preload="none" disablePictureInPicture aria-hidden="true" tabIndex={-1}/>
+       <span className="comparisonShotLabel">{project}<span aria-hidden="true">↗</span></span>
+      </a>
+     )}
+    </div>
+    <div className="comparisonFoot"><p className="comparisonNote">Character continuity. Creative direction. Intentional storytelling.</p><button type="button" className="comparisonToggle" onClick={()=>setPaused(value=>!value)} aria-label={paused?'Play film previews':'Pause film previews'}>{paused?'▶ Play previews':'Ⅱ Pause previews'}</button></div>
+   </div>
+  </div>
+ </section>
+}
 function Timeline(){
  const ref=useRef(),[step,set]=useState(0)
  useEffect(()=>{
@@ -51,6 +118,7 @@ export default function Studio(){
  </div></section>
  <section className="pad reveal"><h2>Anyone can generate.<br/><em>Not everyone can create.</em></h2><p>Knowing what to create, why it matters, and how it connects with an audience is where the real work begins.</p>
  <div className="three">{['What to create','Why it matters','How it connects'].map((v,i)=><div key={v}><small>0{i+1}</small>{v}</div>)}</div></section>
+ <CreativeComparison/>
  <section className="pad"><h2>What makes us <em>different.</em></h2><div className="pillars">{pillars.map(([name,copy,img])=><div key={name} tabIndex={0}><img loading="lazy" src={'/media/'+img+'.webp'} alt=""/><h3>{name}</h3><p>{copy}</p></div>)}</div></section>
  <Timeline/>
  <section className="pad"><h2>Every frame has <em>a reason.</em></h2>{work.map(([id,name,type,...notes])=><article className="reason reveal" key={id}><video controls playsInline preload="none" poster={'/media/'+id+'.webp'} src={'/cases/'+id+'.mp4'} aria-label={name}/><div><small>{type}</small><h3>{name}</h3>{notes.map((v,i)=><p key={v}><strong>{['Objective','Creative insight','Execution'][i]}</strong> {v}</p>)}<a className="link cta" href={'/work/'+id}>View project</a></div></article>)}</section>
