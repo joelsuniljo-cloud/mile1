@@ -1789,3 +1789,23 @@ h1 em,h2 em,h3 em {font-family:var(--accent-font);font-style:italic;font-weight:
 /* Seven featured projects: three widescreen films above a mixed-format row. */
 @media(min-width:851px){.portfolioMosaic{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:850px){.portfolioMosaic .portfolioTile:last-child{grid-column:1/-1;aspect-ratio:16/9}}
+
+/* Pricing */
+.pricingPage {padding-top:clamp(36px,5vw,90px)}
+.pricingPage h1 {font-size:clamp(3rem,8vw,10rem);line-height:1.12}
+.pricingPage>p {max-width:62ch}
+.priceDesk {margin:clamp(30px,4vw,80px) 0 clamp(70px,9vw,160px);display:grid;grid-template-columns:1.15fr 1fr;gap:6vw;border-top:1px solid var(--line);padding-top:2rem}
+.priceLine {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:1rem 0;border-bottom:1px solid var(--line);font-size:clamp(16px,1.45vw,26px)}
+.priceLine small {width:100%;color:#ffb6a0}
+.priceSteps {display:flex;align-items:center;gap:4px}
+.priceSteps button {width:44px;height:44px;text-align:center;border:1px solid var(--line);font-size:24px}
+.priceSteps button:disabled {opacity:.35;cursor:default}
+.priceSteps button:enabled:hover {background:#3355ff;color:white}
+.priceSteps input {width:5ch;text-align:center;font-weight:600;font-size:1.25em;appearance:textfield}
+.priceSteps input::-webkit-inner-spin-button,.priceSteps input::-webkit-outer-spin-button {-webkit-appearance:none}
+.priceDesk p {font-size:.93em}
+.priceResult {border-top:5px solid #3355ff;background:linear-gradient(140deg,#101b49,#080912 78%);padding:clamp(24px,3vw,60px);min-width:0}
+.priceResult output {display:block;font:800 clamp(3.2rem,6vw,8rem)/1.16 var(--heading-font);letter-spacing:-.065em;margin-top:12px;overflow-wrap:anywhere}
+.pricingPage h2 {font-size:clamp(2.2rem,5vw,7rem);line-height:1.15;margin-bottom:3vw}
+@media(max-width:950px){.priceDesk{grid-template-columns:100%;gap:24px}}
+@media(max-width:480px){.priceLine>span{width:100%}.priceSteps{width:100%;justify-content:space-between}.priceSteps input{width:9ch}}

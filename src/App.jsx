@@ -1,4 +1,4 @@
-import Studio from "./Studio";
+import Studio, { FilmPreviews } from "./Studio";
 import { mountReel } from "./reel";
 import React, { useEffect, useState, useRef } from "react";
 import {
@@ -27,7 +27,7 @@ function Header({ path }) {
         <img src="/media/logo-horizontal.webp" alt="Mile 1 Start Right" width={1520} height={320} />
       </a>
       <nav id="links">
-        {["Work", "Studio", "Automation"].map((l) => (
+        {["Work", "Studio", "Automation", "Pricing"].map((l) => (
           <a
             key={l}
             href={"/" + l.toLowerCase()}
@@ -470,6 +470,46 @@ function HomeReel() {
     </div>
   );
 }
+const rupees = value => "₹" + value.toLocaleString("en-IN");
+function Quantity({label, value, set, min}) {
+  const valid = value !== "" && Number.isSafeInteger(+value) && +value >= min;
+  return <div className="priceLine">
+    <span>{label}</span>
+    <div className="priceSteps">
+      <button type="button" aria-label={"Decrease " + label} disabled={!valid || +value <= min} onClick={()=>set(+value-1)}>−</button>
+      <input aria-label={label} type="number" inputMode="numeric" min={min} step="1" value={value} aria-invalid={!valid} onChange={e=>set(e.target.value)}/>
+      <button type="button" aria-label={"Increase " + label} onClick={()=>set(valid ? +value+1 : min)}>+</button>
+    </div>
+    {!valid && <small>Enter a whole number of {min} or more.</small>}
+  </div>
+}
+function Pricing() {
+  const [seconds,setSeconds] = useState(15);
+  const [videos,setVideos] = useState(1);
+  const [iterations,setIterations] = useState(0);
+  const base = seconds * 50 * videos;
+  const extra = iterations * 150;
+  const valid = [seconds,videos,iterations].every((v,i)=>v!=="" && Number.isInteger(+v) && +v >= [15,1,0][i]) && Number.isSafeInteger(base+extra);
+  return <div className="pad pricingPage">
+    <h1>AI video <em>pricing.</em></h1>
+    <p>₹50 per second, starting at 15 seconds. A 15-second video costs ₹750 and a 30-second video costs ₹1,500.</p>
+    <section className="priceDesk" aria-label="Monthly video pricing calculator">
+      <div>
+        <Quantity label="Seconds per video" min={15} value={seconds} set={setSeconds}/>
+        <Quantity label="Videos per month" min={1} value={videos} set={setVideos}/>
+        <Quantity label="Total iterations this month" min={0} value={iterations} set={setIterations}/>
+        <p>Iterations are optional and cost ₹150 each. Enter the total across all videos.</p>
+      </div>
+      <div className="priceResult">
+        <span>Monthly total</span>
+        <output aria-live="polite">{valid ? rupees(base+extra) : "—"}</output>
+        <p>{valid ? rupees(seconds*50)+" per video × "+videos+(extra ? " + "+rupees(extra)+" for iterations" : " · No iterations") : "Check the quantities to see your total."}</p>
+        <a className="link cta" href="/contact">Start a project</a>
+      </div>
+    </section>
+    <FilmPreviews><h2>The <em>quality</em> you can expect.</h2></FilmPreviews>
+  </div>
+}
 function Home() {
   return (
     <>
@@ -587,6 +627,8 @@ export default function App({ path }) {
           <ContentDeskCase />
         ) : path === "/" ? (
           <Home />
+        ) : path === "/pricing" ? (
+          <Pricing />
         ) : path === "/studio" ? (
           <Studio />
         ) : path === "/automation" ? (

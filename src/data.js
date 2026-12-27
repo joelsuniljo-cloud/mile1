@@ -209,6 +209,10 @@ export const flows = [
   ],
 ];
 export const pages = {
+  "/pricing": [
+    "AI Video Pricing & Monthly Cost Calculator | Mile 1",
+    "Calculate monthly AI video production costs at ₹50 per second, starting at ₹750 for 15 seconds. Optional iterations cost ₹150 each. Watch sample films.",
+  ],
   "/": [
     "AI Video Production & Automation Company in India | Mile 1",
     "Mile 1 is an AI production house in Bengaluru, India, offering AI video ads, UGC videos, product films, explainers, workflow automation and AI development.",

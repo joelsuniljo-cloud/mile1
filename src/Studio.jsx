@@ -33,7 +33,7 @@ const comparisonShots = [
  ['lume-laptop','LUME','The protagonist looking at her laptop','product-1'],
  ['lume-product','LUME','The protagonist applying the skincare device','product-1'],
 ]
-function CreativeComparison(){
+export function FilmPreviews({children}){
  const wall=useRef(null),[paused,setPaused]=useState(false)
  useEffect(()=>{
   const preference=window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -63,19 +63,8 @@ function CreativeComparison(){
   document.addEventListener('visibilitychange',visibility)
   return()=>{observer.disconnect();document.removeEventListener('visibilitychange',visibility);videos.forEach(v=>v.pause())}
  },[paused])
- return <section className="pad creativeComparison" aria-label="AI slop versus Mile 1">
-  <div className="comparisonColumns" ref={wall}>
-   <div className="comparisonSide slopSide">
-    <div className="comparisonHeading"><h2>AI <em>Slop.</em></h2><p>Generation-first content.</p></div>
-    <div className="slopFrames">
-     <figure><img src="/media/studio-comparison/slop-1.webp" loading="lazy" alt="Stylised animated fruit characters in a decorated wedding setting" width="335" height="597"/></figure>
-     <figure><img src="/media/studio-comparison/slop-2.webp" loading="lazy" alt="Stylised animated family characters in a rural courtyard" width="335" height="597"/></figure>
-    </div>
-    <p className="comparisonNote">Example imagery for visual comparison.</p>
-   </div>
-   <span className="comparisonVs" aria-hidden="true">VS</span>
-   <div className="comparisonSide mileSide">
-    <div className="comparisonHeading"><h2>Mile <em>1.</em></h2><p>Story-first production.</p></div>
+ return <div className="comparisonSide mileSide" ref={wall}>
+    {children}
     <div className="comparisonFrames">
      {comparisonShots.map(([id,project,description,slug])=>
       <a key={id} href={'/work/'+slug} className="comparisonShot" aria-label={project+' — '+description+'. Watch film.'}>
@@ -85,7 +74,23 @@ function CreativeComparison(){
      )}
     </div>
     <div className="comparisonFoot"><p className="comparisonNote">Character continuity. Creative direction. Intentional storytelling.</p><button type="button" className="comparisonToggle" onClick={()=>setPaused(value=>!value)} aria-label={paused?'Play film previews':'Pause film previews'}>{paused?'▶ Play previews':'Ⅱ Pause previews'}</button></div>
+ </div>
+}
+function CreativeComparison(){
+ return <section className="pad creativeComparison" aria-label="AI slop versus Mile 1">
+  <div className="comparisonColumns">
+   <div className="comparisonSide slopSide">
+    <div className="comparisonHeading"><h2>AI <em>Slop.</em></h2><p>Generation-first content.</p></div>
+    <div className="slopFrames">
+     <figure><img src="/media/studio-comparison/slop-1.webp" loading="lazy" alt="Stylised animated fruit characters in a decorated wedding setting" width="335" height="597"/></figure>
+     <figure><img src="/media/studio-comparison/slop-2.webp" loading="lazy" alt="Stylised animated family characters in a rural courtyard" width="335" height="597"/></figure>
+    </div>
+    <p className="comparisonNote">Example imagery for visual comparison.</p>
    </div>
+   <span className="comparisonVs" aria-hidden="true">VS</span>
+   <FilmPreviews>
+    <div className="comparisonHeading"><h2>Mile <em>1.</em></h2><p>Story-first production.</p></div>
+   </FilmPreviews>
   </div>
  </section>
 }
