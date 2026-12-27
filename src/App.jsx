@@ -492,15 +492,7 @@ function Pricing() {
   const valid = [seconds,videos,iterations].every((v,i)=>v!=="" && Number.isInteger(+v) && +v >= [15,1,0][i]) && Number.isSafeInteger(base+extra);
   return <div className="pad pricingPage">
     <h1>AI video <em>pricing.</em></h1>
-    <div className="durationRates" role="group" aria-label="Choose video duration">
-      {[15,30].map(duration => (
-        <button type="button" key={duration} aria-pressed={+seconds === duration}
-          onClick={()=>setSeconds(duration)}>
-          <span>{duration} sec</span><strong>{rupees(duration*50)}</strong>
-        </button>
-      ))}
-    </div>
-    <p>₹50 per second · 15-second minimum · Iterations extra</p>
+    <p className="startingRate">Starting at <strong>₹750</strong> for 15 seconds</p>
     <section className="priceDesk" aria-label="Monthly video pricing calculator">
       <div>
         <Quantity label="Seconds per video" min={15} value={seconds} set={setSeconds}/>
