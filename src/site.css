@@ -1811,3 +1811,17 @@ h1 em,h2 em,h3 em {font-family:var(--accent-font);font-style:italic;font-weight:
 @media(max-width:480px){.priceLine>span{width:100%}.priceSteps{width:100%;justify-content:space-between}.priceSteps input{width:9ch}}
 .pricingPage .startingRate {display:flex;align-items:baseline;flex-wrap:wrap;gap:.3em;margin:1.2em 0;color:white;font-size:clamp(18px,2vw,36px)}
 .startingRate strong {font:800 2em/1.15 var(--heading-font);letter-spacing:-.055em;color:#5472ff}
+
+.directory h2,.guidePage h2,.caseNote h2{font-size:clamp(1.7rem,3.3vw,4rem);line-height:1.15;margin-bottom:.65em}
+.directory>div,.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3vw}
+.directory>div a,.insightRow{display:block;border-top:1px solid var(--line);padding:1.15em 0}
+.guidePage h1{font-size:clamp(2.4rem,6.3vw,7rem);line-height:1.09;max-width:21ch;margin:.42em 0;overflow-wrap:anywhere}
+.guidePage h2{margin-top:1.35em;max-width:30ch}
+.guidePage p{max-width:60ch}
+.examples{margin:4vw 0;gap:2rem}
+.examples video,.examples img{aspect-ratio:16/9;object-fit:cover;margin-bottom:.7em;transition:filter .35s}
+.examples a:hover img{filter:brightness(1.2)}
+.caseNote{grid-column:1/-1;margin:2rem 0}
+.caseNote p{max-width:60ch}
+footer{flex-wrap:wrap}
+@media(max-width:700px){.directory>div,.examples{grid-template-columns:1fr}.directory summary{font-size:1.13rem}.guidePage .link:not(.cta),.directory .link{display:inline;white-space:normal}}

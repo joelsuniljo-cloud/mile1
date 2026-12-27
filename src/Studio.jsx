@@ -116,7 +116,7 @@ export default function Studio(){
  useEffect(()=>mountReel(reel.current),[])
  return <div className="studioPage">
  <section className="reel" ref={reel}><div className="reelStage">
- <div className="reelIntro"><small>The Studio / Mile 1</small><h1>AI is the tool.<br/><em>Ideas</em> are the advantage.</h1><p>We bring together creative strategy, human insight, storytelling and AI-powered production to create content that serves a purpose.</p></div>
+ <div className="reelIntro"><small>The Studio / Mile 1</small><h1>AI is the tool.<br/><em>Ideas</em> are the advantage.</h1><p>Our AI video creators turn brand briefs into scripts, storyboards and finished films for brands and agencies.</p></div>
  <div className="reelNow"><small>On the timeline</small><div className="reelName">Plan for 2027</div></div>
  <canvas tabIndex={0} aria-label="Drag the film or use left and right arrow keys to choose a project"/>
  <div className="reelBar"><button aria-label="Pause reel">Ⅱ</button><output aria-live="off">01 / 07　Plan for 2027</output><small className="reelHint">Drag the film</small><a className="link cta" href="/work/plan-for-2027">Watch film</a></div>

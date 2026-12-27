@@ -177,7 +177,7 @@ export function Hero() {
           <h1>
             AI Production <em>House</em>
           </h1>
-          <p>AI video production & workflow automation</p>
+          <p>An AI video agency for brand films, ads and explainers</p>
         </div>
         <a
           className="scroll"

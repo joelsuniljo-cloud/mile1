@@ -1,3 +1,4 @@
+import {offerings, articles, notes} from "./editorial.js";
 export const categories = [
   "AI Films",
   "AI Product Ads",
@@ -209,24 +210,27 @@ export const flows = [
   ],
 ];
 export const pages = {
+  "/insights": ["AI Video Production Guides & Studio Insights | Mile 1","Explore practical guides to video budgets, creative briefs, product demonstrations and character continuity."],
+  ...Object.fromEntries(offerings.map(([slug,title,lead])=>["/"+slug,[title+" | Mile 1",lead]])),
+  ...Object.fromEntries(Object.entries(articles).map(([key,[title,lead]])=>["/insights/"+key,[title+" | Mile 1",lead]])),
   "/pricing": [
-    "AI Video Pricing & Monthly Cost Calculator | Mile 1",
+    "AI Video Production Cost in India | From ₹750 | Mile 1",
     "Calculate monthly AI video production costs at ₹50 per second, starting at ₹750 for 15 seconds. Optional iterations cost ₹150 each. Watch sample films.",
   ],
   "/": [
-    "AI Video Production & Automation Company in India | Mile 1",
-    "Mile 1 is an AI production house in Bengaluru, India, offering AI video ads, UGC videos, product films, explainers, workflow automation and AI development.",
+    "AI Video Agency in India | Cinematic Video Production | Mile 1",
+    "Mile 1 is an AI video agency in Bengaluru, India. Explore cinematic brand films, product ads, UGC videos and explainers, plus custom workflow automation.",
   ],
   "/work": [
-    "AI Video & Automation Portfolio | Mile 1",
+    "AI Video Portfolio | Films, Ads & Explainers | Mile 1",
     "Explore Mile 1’s AI avatar and UGC campaigns, product ads, explainers, films, cinematic reels and Content Desk, our AI content workflow automation case study.",
   ],
   "/studio": [
-    "The Studio | AI Production House in Bengaluru | Mile 1",
-    "Inside Mile 1’s Bengaluru studio, explore how creative strategy, consumer psychology and art direction shape AI films, product ads and brand stories.",
+    "AI Video Creators for Brands & Agencies | Mile 1 Studio",
+    "Meet the AI video creators at Mile 1 in Bengaluru. See how we develop scripts, direct scenes and edit brand films, product ads and explainers.",
   ],
   "/automation": [
-    "AI Workflow Automation & AI Agent Development | Mile 1",
+    "AI Workflow Automation Agency & AI Agents | Mile 1",
     "Explore AI workflow automation for CRM, marketing, support, WhatsApp, voice, operations and reporting. Watch Mile 1 Content Desk, a working content automation case study.",
   ],
   "/work/content-desk": [
@@ -234,13 +238,13 @@ export const pages = {
     contentDesk.description,
   ],
   "/contact": [
-    "Contact Mile 1 | Start a Video or Automation Project",
+    "Hire AI Video Creators | Contact Mile 1",
     "Tell our Bengaluru studio about your next video, AI application or business workflow. Contact Mile 1 at hello@mile1.co.in.",
   ],
   ...Object.fromEntries(
     projects.map(([id, name, title, desc]) => [
       "/work/" + id,
-      [name + " | " + title + " | Mile 1", desc],
+      [name + " | " + (notes[id]?.[0] || title) + " | Mile 1", desc],
     ]),
   ),
 };

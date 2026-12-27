@@ -1,3 +1,5 @@
+import {Guide, FAQ, Directory, CaseNote} from "./Guides";
+import {offerings, articles} from "./editorial";
 import Studio, { FilmPreviews } from "./Studio";
 import { mountReel } from "./reel";
 import React, { useEffect, useState, useRef } from "react";
@@ -61,7 +63,7 @@ function Header({ path }) {
 function Footer({ path }) {
   return (
     <footer>
-      <span>Bengaluru, India</span>
+      <span>Bengaluru, India</span><a href="/#video-services">Video services</a><a href="/insights">Insights</a>
       {path != "/contact" && <a href="/contact" className="link cta">Start a project</a>}
       <a href="#top">Back to top ↑</a>
     </footer>
@@ -194,7 +196,7 @@ function StudioHero({ home = false }) {
         </Tag>
         <p>Mile 1 is an independent AI production house in Bengaluru.</p>
         <a href={home ? "/studio" : "#craft"} className="link cta">
-          {home ? "Meet the studio" : "Inside our process"}
+          {home ? "Meet our AI video creators" : "Inside our process"}
         </a>
       </div>
     </section>
@@ -379,6 +381,7 @@ function Project({ item }) {
         width={tall ? 720 : 1280}
         height={tall ? 1280 : 720}
       />
+      <CaseNote id={id} type={type} />
       <div className="row">
         <a className="link cta" href="/contact">
           Start a project
@@ -574,7 +577,9 @@ function Home() {
       </section>
       <Industries />
       <Process />
+      <Directory />
       <StudioHero home />
+      <FAQ />
       <Touch />
     </>
   );
@@ -622,7 +627,7 @@ export default function App({ path }) {
       </a>
       <Header path={path} />
       <main id="main">
-        {item ? (
+        {offerings.some(o => path === "/"+o[0]) || path === "/insights" || Object.keys(articles).some(k=>path==="/insights/"+k) ? <Guide path={path}/> : item ? (
           <Project item={item} />
         ) : path === "/work/content-desk" ? (
           <ContentDeskCase />
