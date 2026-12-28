@@ -500,19 +500,14 @@ function Pricing() {
     <h2 id="calculator-title" style={{fontSize:"clamp(1.2rem, 1.65vw, 1.65rem)", marginBottom:"0.75rem", letterSpacing:"-0.035em"}}>Pricing calculator</h2>
     <section className="priceDesk" aria-labelledby="calculator-title" style={{marginTop:0}}>
       <div>
-        <fieldset className="priceResolution">
-          <legend>Video resolution</legend>
-          <div className="priceResolutionOptions">
-            {Object.keys(resolutionRates).map(quality=>
-              <label className="priceResolutionOption" key={quality}>
-                <input type="radio" name="video-resolution" value={quality} checked={resolution===quality} onChange={()=>setResolution(quality)}/>
-                <span><strong>{quality}</strong></span>
-              </label>
-            )}
-          </div>
-        </fieldset>
         <Quantity label="Seconds per video" min={15} value={seconds} set={setSeconds}/>
         <Quantity label="Videos per month" min={1} value={videos} set={setVideos}/>
+        <label className="priceLine priceResolution">
+          <span>Video resolution</span>
+          <select name="video-resolution" value={resolution} onChange={e=>setResolution(e.target.value)}>
+            {Object.keys(resolutionRates).map(quality=><option key={quality} value={quality}>{quality}</option>)}
+          </select>
+        </label>
         <div style={{marginTop:"1.5rem"}}>
           <strong>Revision policy</strong>
           <p>One minor revision round is included per video, up to 10 seconds.</p>
