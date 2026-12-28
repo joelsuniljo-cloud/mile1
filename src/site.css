@@ -1810,10 +1810,8 @@ h1 em,h2 em,h3 em {font-family:var(--accent-font);font-style:italic;font-weight:
 .priceResolutionOption input {position:absolute;inline-size:1px;block-size:1px;opacity:0}
 .priceResolutionOption span {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:66px;padding:8px 4px;border:1px solid var(--line);transition:background .2s,border-color .2s;text-align:center}
 .priceResolutionOption span strong {font-size:clamp(16px,1.4vw,22px)}
-.priceResolutionOption span small {font-size:clamp(12px,.85vw,15px);white-space:nowrap}
 .priceResolutionOption:hover span {border-color:#3355ff}
 .priceResolutionOption input:checked + span {background:#3355ff;border-color:#3355ff;color:#fff}
-.priceResolutionOption input:checked + span small {color:#fff}
 .priceResolutionOption input:focus-visible + span {outline:2px solid #80adff;outline-offset:3px}
 .priceDesk p {font-size:.93em}
 .priceResult {border-top:5px solid #3355ff;background:linear-gradient(140deg,#101b49,#080912 78%);padding:clamp(24px,3vw,60px);min-width:0}
