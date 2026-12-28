@@ -486,22 +486,36 @@ function Quantity({label, value, set, min}) {
     {!valid && <small>Enter a whole number of {min} or more.</small>}
   </div>
 }
+const resolutionRates = {"720p":50,"1080p":75,"4K":180};
 function Pricing() {
+  const [resolution,setResolution] = useState("720p");
+  const rate = resolutionRates[resolution];
   const [seconds,setSeconds] = useState(15);
   const [videos,setVideos] = useState(1);
   const [iterations,setIterations] = useState(0);
   const [regenerationSeconds,setRegenerationSeconds] = useState(0);
-  const base = seconds * 50 * videos;
+  const base = seconds * rate * videos;
   const minorExtra = iterations * 150;
   const regenerationExtra = +regenerationSeconds > 0 ? Math.max(250, regenerationSeconds * 25) : 0;
   const extra = minorExtra + regenerationExtra;
   const valid = [seconds,videos,iterations,regenerationSeconds].every((v,i)=>v!=="" && Number.isSafeInteger(+v) && +v >= [15,1,0,0][i]) && Number.isSafeInteger(base+extra);
   return <div className="pad pricingPage">
     <h1>AI video <em>pricing.</em></h1>
-    <p className="startingRate">Starting at <strong>₹750</strong> for 15 seconds</p>
+    <p className="startingRate">Starting at <strong>₹750</strong> for 15 seconds at 720p</p>
     <h2 id="calculator-title" style={{fontSize:"clamp(1.2rem, 1.65vw, 1.65rem)", marginBottom:"0.75rem", letterSpacing:"-0.035em"}}>Pricing calculator</h2>
     <section className="priceDesk" aria-labelledby="calculator-title" style={{marginTop:0}}>
       <div>
+        <fieldset className="priceResolution">
+          <legend>Video resolution</legend>
+          <div className="priceResolutionOptions">
+            {Object.entries(resolutionRates).map(([quality,price])=>
+              <label className="priceResolutionOption" key={quality}>
+                <input type="radio" name="video-resolution" value={quality} checked={resolution===quality} onChange={()=>setResolution(quality)}/>
+                <span><strong>{quality}</strong><small>{rupees(price)}/sec</small></span>
+              </label>
+            )}
+          </div>
+        </fieldset>
         <Quantity label="Seconds per video" min={15} value={seconds} set={setSeconds}/>
         <Quantity label="Videos per month" min={1} value={videos} set={setVideos}/>
         <Quantity label="Additional minor revision rounds" min={0} value={iterations} set={setIterations}/>
@@ -516,7 +530,7 @@ function Pricing() {
       <div className="priceResult">
         <span>Monthly total</span>
         <output aria-live="polite">{valid ? rupees(base+extra) : "—"}</output>
-        <p>{valid ? rupees(seconds*50)+" per video × "+videos+(minorExtra ? " + "+rupees(minorExtra)+" for additional minor revisions" : "")+(regenerationExtra ? " + "+rupees(regenerationExtra)+" for AI regeneration" : "") : "Check the quantities to see your total."}</p>
+        <p>{valid ? resolution+" · "+rupees(rate)+"/sec · "+rupees(seconds*rate)+" per video × "+videos+(minorExtra ? " + "+rupees(minorExtra)+" for additional minor revisions" : "")+(regenerationExtra ? " + "+rupees(regenerationExtra)+" for AI regeneration" : "") : "Check the quantities to see your total."}</p>
         <a className="link cta" href="/contact">Start a project</a>
       </div>
     </section>
