@@ -215,7 +215,7 @@ export const pages = {
   ...Object.fromEntries(Object.entries(articles).map(([key,[title,lead]])=>["/insights/"+key,[title+" | Mile 1",lead]])),
   "/pricing": [
     "AI Video Production Cost in India | From ₹750 | Mile 1",
-    "Calculate monthly AI video production costs at ₹50 per second, starting at ₹750 for 15 seconds. Optional iterations cost ₹150 each. Watch sample films.",
+    "Calculate AI video production costs by resolution: 720p at ₹50/sec, 1080p at ₹75/sec or 4K at ₹180/sec. Starting at ₹750 for 15 seconds.",
   ],
   "/": [
     "AI Video Agency in India | Cinematic Video Production | Mile 1",
