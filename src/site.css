@@ -1803,16 +1803,10 @@ h1 em,h2 em,h3 em {font-family:var(--accent-font);font-style:italic;font-weight:
 .priceSteps button:enabled:hover {background:#3355ff;color:white}
 .priceSteps input {width:5ch;text-align:center;font-weight:600;font-size:1.25em;appearance:textfield}
 .priceSteps input::-webkit-inner-spin-button,.priceSteps input::-webkit-outer-spin-button {-webkit-appearance:none}
-.priceResolution {border:0;margin:0;padding:0 0 1rem;min-inline-size:0;border-bottom:1px solid var(--line)}
-.priceResolution legend {padding:0;margin-bottom:.75rem;font-size:clamp(16px,1.45vw,26px)}
-.priceResolutionOptions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.priceResolutionOption {position:relative;display:block;min-width:0;cursor:pointer}
-.priceResolutionOption input {position:absolute;inline-size:1px;block-size:1px;opacity:0}
-.priceResolutionOption span {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:66px;padding:8px 4px;border:1px solid var(--line);transition:background .2s,border-color .2s;text-align:center}
-.priceResolutionOption span strong {font-size:clamp(16px,1.4vw,22px)}
-.priceResolutionOption:hover span {border-color:#3355ff}
-.priceResolutionOption input:checked + span {background:#3355ff;border-color:#3355ff;color:#fff}
-.priceResolutionOption input:focus-visible + span {outline:2px solid #80adff;outline-offset:3px}
+.priceResolution select {font:inherit;font-weight:600;color:inherit;color-scheme:dark;background:#101014;border:1px solid var(--line);border-radius:0;min-height:44px;width:clamp(144px,13vw,220px);padding:8px 12px;cursor:pointer}
+.priceResolution select:hover {border-color:#3355ff}
+.priceResolution select:focus-visible {outline:2px solid #80adff;outline-offset:3px}
+@media(max-width:480px){.priceResolution select{width:100%}}
 .priceDesk p {font-size:.93em}
 .priceResult {border-top:5px solid #3355ff;background:linear-gradient(140deg,#101b49,#080912 78%);padding:clamp(24px,3vw,60px);min-width:0}
 .priceResult output {display:block;font:800 clamp(3.2rem,6vw,8rem)/1.16 var(--heading-font);letter-spacing:-.065em;margin-top:12px;overflow-wrap:anywhere}
