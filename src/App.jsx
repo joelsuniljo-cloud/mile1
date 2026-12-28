@@ -492,13 +492,8 @@ function Pricing() {
   const rate = resolutionRates[resolution];
   const [seconds,setSeconds] = useState(15);
   const [videos,setVideos] = useState(1);
-  const [iterations,setIterations] = useState(0);
-  const [regenerationSeconds,setRegenerationSeconds] = useState(0);
   const base = seconds * rate * videos;
-  const minorExtra = iterations * 150;
-  const regenerationExtra = +regenerationSeconds > 0 ? Math.max(250, regenerationSeconds * 25) : 0;
-  const extra = minorExtra + regenerationExtra;
-  const valid = [seconds,videos,iterations,regenerationSeconds].every((v,i)=>v!=="" && Number.isSafeInteger(+v) && +v >= [15,1,0,0][i]) && Number.isSafeInteger(base+extra);
+  const valid = [seconds,videos].every((v,i)=>v!=="" && Number.isSafeInteger(+v) && +v >= [15,1][i]) && Number.isSafeInteger(base);
   return <div className="pad pricingPage">
     <h1>AI video <em>pricing.</em></h1>
     <p className="startingRate">Starting at <strong>₹750</strong> for 15 seconds at 720p</p>
@@ -508,29 +503,28 @@ function Pricing() {
         <fieldset className="priceResolution">
           <legend>Video resolution</legend>
           <div className="priceResolutionOptions">
-            {Object.entries(resolutionRates).map(([quality,price])=>
+            {Object.keys(resolutionRates).map(quality=>
               <label className="priceResolutionOption" key={quality}>
                 <input type="radio" name="video-resolution" value={quality} checked={resolution===quality} onChange={()=>setResolution(quality)}/>
-                <span><strong>{quality}</strong><small>{rupees(price)}/sec</small></span>
+                <span><strong>{quality}</strong></span>
               </label>
             )}
           </div>
         </fieldset>
         <Quantity label="Seconds per video" min={15} value={seconds} set={setSeconds}/>
         <Quantity label="Videos per month" min={1} value={videos} set={setVideos}/>
-        <Quantity label="Additional minor revision rounds" min={0} value={iterations} set={setIterations}/>
-        <Quantity label="AI regeneration seconds (one request)" min={0} value={regenerationSeconds} set={setRegenerationSeconds}/>
         <div style={{marginTop:"1.5rem"}}>
           <strong>Revision policy</strong>
-          <p>One minor revision round is included per video. Additional minor revisions cost ₹150 per round.</p>
-          <p>AI scene regeneration costs ₹25 per affected second, with a ₹250 minimum per request. Enter seconds for one regeneration request to estimate its cost.</p>
+          <p>One minor revision round is included per video, up to 10 seconds.</p>
+          <p>AI scene regeneration is charged per affected second at ₹25 for 720p, ₹37 for 1080p and ₹90 for 4K. A ₹250 minimum applies per regeneration request.</p>
           <p>Major concept or script changes are quoted separately.</p>
         </div>
       </div>
       <div className="priceResult">
         <span>Monthly total</span>
-        <output aria-live="polite">{valid ? rupees(base+extra) : "—"}</output>
-        <p>{valid ? resolution+" · "+rupees(rate)+"/sec · "+rupees(seconds*rate)+" per video × "+videos+(minorExtra ? " + "+rupees(minorExtra)+" for additional minor revisions" : "")+(regenerationExtra ? " + "+rupees(regenerationExtra)+" for AI regeneration" : "") : "Check the quantities to see your total."}</p>
+        <output aria-live="polite">{valid ? rupees(base) : "—"}</output>
+        <p>{valid ? resolution+" · "+rupees(rate)+"/sec · "+rupees(seconds*rate)+" per video × "+videos : "Check the quantities to see your total."}</p>
+        <p>Any additional regeneration charges are calculated separately.</p>
         <a className="link cta" href="/contact">Start a project</a>
       </div>
     </section>
