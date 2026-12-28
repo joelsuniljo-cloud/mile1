@@ -14,8 +14,8 @@ export const articles = {
  ['Compare the handoff','Ask for a written list of durations, aspect ratios, voice tracks and revision charges. Clarify which files you receive, who approves each stage and how you can use the finished film.']
  ]],
  'ai-video-production-cost-india':['How much does AI video production cost in India?','Estimate a monthly batch using Mile 1’s published rates and see how revisions affect the total.',[
- ['Price the running time','Mile 1 charges ₹50 per second with a 15-second minimum per video. Four 15-second ads cost ₹3,000 before revisions. These are our studio rates, not an industry average.'],
- ['Count revisions across the batch','One minor revision round is included per video. If two ads each need an additional minor revision round, add ₹300, bringing the monthly total to ₹3,300. AI scene regeneration costs ₹25 per affected second, with a ₹250 minimum per request. Major concept or script changes are quoted separately. For mixed durations, calculate each group separately and add the subtotals.'],
+ ['Price the running time','Mile 1 charges ₹50 per second for 720p, ₹75 for 1080p and ₹180 for 4K, with a 15-second minimum per video. Four 15-second ads at 720p cost ₹3,000 before revisions. These are our studio rates, not an industry average.'],
+ ['Count revisions across the batch','One minor revision round is included per video. If two ads each need an additional minor revision round, add ₹300, bringing the monthly total to ₹3,300. AI scene regeneration costs ₹25 per affected second, with a ₹250 minimum per request. Major concept or script changes are quoted separately. For mixed durations or resolutions, calculate each group separately and add the subtotals.'],
  ['Decide what you want to learn','For a hook test, keep the demonstration, offer and closing shot consistent. Change the opening scene in each version and label the exports by the idea being tested.']
  ]],
  'plan-for-2027-continuity':['How Plan for 2027 connects two worlds','A closer look at Arjun’s sofa, Riya’s arrival and the small gestures that connect the scenes.',[
