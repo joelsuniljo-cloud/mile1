@@ -15,7 +15,7 @@ export const articles = {
  ]],
  'ai-video-production-cost-india':['How much does AI video production cost in India?','Estimate a monthly batch using Mile 1’s published rates and see how revisions affect the total.',[
  ['Price the running time','Mile 1 charges ₹50 per second with a 15-second minimum per video. Four 15-second ads cost ₹3,000 before revisions. These are our studio rates, not an industry average.'],
- ['Count revisions across the batch','If two of the four ads each need one iteration, add ₹300. The monthly total becomes ₹3,300. For mixed durations, calculate each group separately and add the subtotals.'],
+ ['Count revisions across the batch','One minor revision round is included per video. If two ads each need an additional minor revision round, add ₹300, bringing the monthly total to ₹3,300. AI scene regeneration costs ₹25 per affected second, with a ₹250 minimum per request. Major concept or script changes are quoted separately. For mixed durations, calculate each group separately and add the subtotals.'],
  ['Decide what you want to learn','For a hook test, keep the demonstration, offer and closing shot consistent. Change the opening scene in each version and label the exports by the idea being tested.']
  ]],
  'plan-for-2027-continuity':['How Plan for 2027 connects two worlds','A closer look at Arjun’s sofa, Riya’s arrival and the small gestures that connect the scenes.',[
