@@ -490,9 +490,12 @@ function Pricing() {
   const [seconds,setSeconds] = useState(15);
   const [videos,setVideos] = useState(1);
   const [iterations,setIterations] = useState(0);
+  const [regenerationSeconds,setRegenerationSeconds] = useState(0);
   const base = seconds * 50 * videos;
-  const extra = iterations * 150;
-  const valid = [seconds,videos,iterations].every((v,i)=>v!=="" && Number.isInteger(+v) && +v >= [15,1,0][i]) && Number.isSafeInteger(base+extra);
+  const minorExtra = iterations * 150;
+  const regenerationExtra = +regenerationSeconds > 0 ? Math.max(250, regenerationSeconds * 25) : 0;
+  const extra = minorExtra + regenerationExtra;
+  const valid = [seconds,videos,iterations,regenerationSeconds].every((v,i)=>v!=="" && Number.isSafeInteger(+v) && +v >= [15,1,0,0][i]) && Number.isSafeInteger(base+extra);
   return <div className="pad pricingPage">
     <h1>AI video <em>pricing.</em></h1>
     <p className="startingRate">Starting at <strong>₹750</strong> for 15 seconds</p>
@@ -501,13 +504,19 @@ function Pricing() {
       <div>
         <Quantity label="Seconds per video" min={15} value={seconds} set={setSeconds}/>
         <Quantity label="Videos per month" min={1} value={videos} set={setVideos}/>
-        <Quantity label="Total iterations this month" min={0} value={iterations} set={setIterations}/>
-        <p>Iterations are optional and cost ₹150 each. Enter the total across all videos.</p>
+        <Quantity label="Additional minor revision rounds" min={0} value={iterations} set={setIterations}/>
+        <Quantity label="AI regeneration seconds (one request)" min={0} value={regenerationSeconds} set={setRegenerationSeconds}/>
+        <div style={{marginTop:"1.5rem"}}>
+          <strong>Revision policy</strong>
+          <p>One minor revision round is included per video. Additional minor revisions cost ₹150 per round.</p>
+          <p>AI scene regeneration costs ₹25 per affected second, with a ₹250 minimum per request. Enter seconds for one regeneration request to estimate its cost.</p>
+          <p>Major concept or script changes are quoted separately.</p>
+        </div>
       </div>
       <div className="priceResult">
         <span>Monthly total</span>
         <output aria-live="polite">{valid ? rupees(base+extra) : "—"}</output>
-        <p>{valid ? rupees(seconds*50)+" per video × "+videos+(extra ? " + "+rupees(extra)+" for iterations" : " · No iterations") : "Check the quantities to see your total."}</p>
+        <p>{valid ? rupees(seconds*50)+" per video × "+videos+(minorExtra ? " + "+rupees(minorExtra)+" for additional minor revisions" : "")+(regenerationExtra ? " + "+rupees(regenerationExtra)+" for AI regeneration" : "") : "Check the quantities to see your total."}</p>
         <a className="link cta" href="/contact">Start a project</a>
       </div>
     </section>
