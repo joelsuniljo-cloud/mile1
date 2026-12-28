@@ -4,7 +4,7 @@ import {projects,contentDesk} from './data'
 const questions=[
  ['What does an AI video agency do?','Our Bengaluru team develops concepts, writes scripts, directs AI-generated shots and edits the film with sound and colour grading.'],
  ['How do I hire AI video creators?','Send your audience, objective, deadline and a reference film. Include the number of videos, running time and channels so we can scope the project.'],
- ['What does AI video production cost?','Prices start at ₹750 for 15 seconds (₹50 per second). One minor revision round per video is included. Additional minor revisions cost ₹150 per round, and AI scene regeneration costs ₹25 per affected second with a ₹250 minimum per request. Major concept or script changes are quoted separately.'],
+ ['What does AI video production cost?','Prices start at ₹750 for 15 seconds at 720p. Rates are ₹50 per second for 720p, ₹75 for 1080p and ₹180 for 4K. One minor revision round per video is included. Additional minor revisions cost ₹150 per round, and AI scene regeneration costs ₹25 per affected second with a ₹250 minimum per request. Major concept or script changes are quoted separately.'],
  ['Can AI footage look realistic?','Lighting, movement and the way characters react all affect realism. Watch the rooftop dialogue in Khalli Walli to judge the finished sequence.'],
  ['Can I use the video in paid advertising?','Tell us where the ad will run so we can review usage rights for music, voices, likenesses and supplied assets with you before production.'],
  ['How long will production take?','The schedule depends on the number of scenes, formats and approval rounds. Share your launch date so we can agree on script, preview and delivery dates.'],
