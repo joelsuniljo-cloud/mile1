@@ -1,3 +1,5 @@
+import { pricingEnabled } from './features.js';
+
 export const offerings = [
  ['ai-video-ads','AI video ads','Give viewers a reason to pause in the first two seconds. We create paid social ads for brands testing a product, offer or new audience.','product-1','avatar-6','Which opening should we test?','Start with the same product demonstration and change the first shot. For LUME, a laptop call sets up the problem. A second cut could open on the roller touching skin. Keep the offer and audience fixed so the comparison means something.','ai-video-production-cost-india'],
  ['ai-product-videos','AI product videos','Show customers how a product fits into their day. We create demonstrations and ingredient-led videos for storefronts, launches and social campaigns.','product-2','product-1','How do you keep packaging accurate?','Send front, side and close-up photos with approved label artwork. We use them to check proportions, colour and lettering. For a label that must be exact, use the original pack shot in the final edit.','product-video-brief'],
@@ -13,10 +15,14 @@ export const articles = {
  ['Ask to see a complete sequence','Watch the transition from a wide shot to a close-up. Does the actor still hold the product in the same hand? Is the label legible? In a dialogue scene, check whether the actors appear to look at each other.'],
  ['Compare the handoff','Ask for a written list of durations, aspect ratios, voice tracks and revision charges. Clarify which files you receive, who approves each stage and how you can use the finished film.']
  ]],
- 'ai-video-production-cost-india':['How much does AI video production cost in India?','Estimate a monthly batch using Mile 1’s published rates and see how revisions affect the total.',[
+ 'ai-video-production-cost-india':pricingEnabled ? ['How much does AI video production cost in India?','Estimate a monthly batch using Mile 1’s published rates and see how revisions affect the total.',[
  ['Price the running time','Mile 1 charges ₹50 per second for 720p, ₹75 for 1080p and ₹180 for 4K, with a 15-second minimum per video. Four 15-second ads at 720p cost ₹3,000 before revisions. These are our studio rates, not an industry average.'],
  ['Count revisions across the batch','One minor revision round is included per video, up to 10 seconds. AI scene regeneration costs ₹25 per affected second for 720p, ₹37 for 1080p and ₹90 for 4K, with a ₹250 minimum per request. The calculator shows the base production estimate, with regeneration costs calculated separately. Major concept or script changes are quoted separately. For mixed durations or resolutions, calculate each group separately and add the subtotals.'],
  ['Decide what you want to learn','For a hook test, keep the demonstration, offer and closing shot consistent. Change the opening scene in each version and label the exports by the idea being tested.']
+ ]] : ['How much does AI video production cost in India?','Understand how creative complexity, deliverables and approvals affect your production budget.',[
+ ['Scope the creative','Duration is only one factor. The number of scenes, character or product consistency, visual direction and animation complexity all influence the cost.'],
+ ['Define deliverables and approvals','Share the required resolution, aspect ratios, number of edits and launch date. Agree on the script, reference visuals, revision scope and final formats before production.'],
+ ['Plan for a campaign','If you need multiple creative variations, agree on the common assets and messaging. Request a tailored quote based on the complete production brief.']
  ]],
  'plan-for-2027-continuity':['How Plan for 2027 connects two worlds','A closer look at Arjun’s sofa, Riya’s arrival and the small gestures that connect the scenes.',[
  ['Establish the room','The wide sofa shot places Arjun beside his AI companions. The popcorn bowl, his hoodie and the warm lamp help us recognise the room when the camera moves closer.'],

@@ -1,4 +1,5 @@
 import {offerings, articles, notes} from "./editorial.js";
+import { pricingEnabled } from "./features.js";
 export const categories = [
   "AI Films",
   "AI Product Ads",
@@ -213,10 +214,10 @@ export const pages = {
   "/insights": ["AI Video Production Guides & Studio Insights | Mile 1","Explore practical guides to video budgets, creative briefs, product demonstrations and character continuity."],
   ...Object.fromEntries(offerings.map(([slug,title,lead])=>["/"+slug,[title+" | Mile 1",lead]])),
   ...Object.fromEntries(Object.entries(articles).map(([key,[title,lead]])=>["/insights/"+key,[title+" | Mile 1",lead]])),
-  "/pricing": [
+  ...(pricingEnabled ? { "/pricing": [
     "AI Video Production Cost in India | From ₹750 | Mile 1",
     "Calculate AI video production costs by resolution: 720p at ₹50/sec, 1080p at ₹75/sec or 4K at ₹180/sec. Starting at ₹750 for 15 seconds.",
-  ],
+  ] } : {}),
   "/": [
     "AI Video Agency in India | Cinematic Video Production | Mile 1",
     "Mile 1 is an AI video agency in Bengaluru, India. Explore cinematic brand films, product ads, UGC videos and explainers, plus custom workflow automation.",

@@ -1,4 +1,5 @@
 import {Guide, FAQ, Directory, CaseNote} from "./Guides";
+import { pricingEnabled } from "./features.js";
 import {offerings, articles} from "./editorial";
 import Studio, { FilmPreviews } from "./Studio";
 import { mountReel } from "./reel";
@@ -29,7 +30,7 @@ function Header({ path }) {
         <img src="/media/logo-horizontal.webp" alt="Mile 1 Start Right" width={1520} height={320} />
       </a>
       <nav id="links">
-        {["Work", "Studio", "Automation", "Pricing"].map((l) => (
+        {["Work", "Studio", "Automation", ...(pricingEnabled ? ["Pricing"] : [])].map((l) => (
           <a
             key={l}
             href={"/" + l.toLowerCase()}
@@ -646,7 +647,7 @@ export default function App({ path }) {
         ) : path === "/" ? (
           <Home />
         ) : path === "/pricing" ? (
-          <Pricing />
+          pricingEnabled ? <Pricing /> : <Contact />
         ) : path === "/studio" ? (
           <Studio />
         ) : path === "/automation" ? (

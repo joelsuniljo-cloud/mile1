@@ -13,6 +13,10 @@ Use a branch. Replace the project files with the contents of this archive at the
 
 Vercel should build with `npm run build` and serve `dist`. Use the preview branch to test all links before merging. The /portfolio route redirects to /work. This project uses root-relative routes and needs a web server. It does not use a GitHub Pages repository subpath.
 
+## Restoring pricing
+
+The pricing page is temporarily disabled, not deleted. To restore it, set `pricingEnabled` to `true` in `src/features.js` and remove the `/pricing` redirect from `vercel.json`. The original calculator, rates, FAQ, guide, navigation and SEO metadata will return on the next build/deployment.
+
 ## Editing
 
 - src/data.js holds service simulations, portfolio entries and SEO copy.

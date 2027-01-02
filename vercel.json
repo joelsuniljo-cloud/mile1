@@ -1,6 +1,7 @@
 {
   "trailingSlash": false,
   "redirects": [
-    { "source": "/portfolio", "destination": "/work", "permanent": false }
+    { "source": "/portfolio", "destination": "/work", "permanent": false },
+    { "source": "/pricing", "destination": "/contact", "permanent": false }
   ]
 }
